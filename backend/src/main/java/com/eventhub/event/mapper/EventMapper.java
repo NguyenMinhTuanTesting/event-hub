@@ -47,8 +47,19 @@ public interface EventMapper {
     @Mapping(target = "categoryName", source = "event.category.name")
     @Mapping(target = "seatsUsed", source = "seatsUsed")
     @Mapping(target = "seatsLeft", expression = "java(Math.max(0, event.getCapacity() - seatsUsed))")
+    @Mapping(target = "hasRegistrations", ignore = true)
+    @Mapping(target = "registrationOpen", ignore = true)
+    @Mapping(target = "myRegistrationCode", ignore = true)
+    @Mapping(target = "myRegistrationStatus", ignore = true)
+    @Mapping(target = "averageRating", ignore = true)
+    @Mapping(target = "reviewCount", ignore = true)
     EventDetailVO toDetailVO(Event event, long seatsUsed);
 
+    /** UC-18: sao chép thông tin và thiết lập, để trống toàn bộ thời gian. */
+    @Mapping(target = "startAt", ignore = true)
+    @Mapping(target = "endAt", ignore = true)
+    @Mapping(target = "registerOpenAt", ignore = true)
+    @Mapping(target = "registerCloseAt", ignore = true)
     @Mapping(target = "id", ignore = true)
     @Mapping(target = "status", ignore = true)
     @Mapping(target = "cancelReason", ignore = true)

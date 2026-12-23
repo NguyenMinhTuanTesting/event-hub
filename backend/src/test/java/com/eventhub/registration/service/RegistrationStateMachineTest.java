@@ -30,6 +30,6 @@ class RegistrationStateMachineTest {
         BusinessException ex = assertThrows(BusinessException.class,
                 () -> stateMachine.assertTransition(
                         RegistrationStatus.CHECKED_IN, RegistrationStatus.CONFIRMED));
-        assertEquals(MsgCode.MSG_12, ex.getMsgCode());
+        assertEquals(MsgCode.REGISTRATION_INVALID_STATE, ex.getMsgCode());
     }
 }

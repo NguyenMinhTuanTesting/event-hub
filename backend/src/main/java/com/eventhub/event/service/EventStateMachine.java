@@ -28,7 +28,7 @@ public class EventStateMachine {
     public void assertTransition(EventStatus from, EventStatus to) {
         Set<EventStatus> allowed = transitions.getOrDefault(from, EnumSet.noneOf(EventStatus.class));
         if (!allowed.contains(to)) {
-            throw new BusinessException(MsgCode.MSG_26);
+            throw new BusinessException(MsgCode.EVENT_INVALID_STATE);
         }
     }
 }
