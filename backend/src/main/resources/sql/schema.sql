@@ -95,8 +95,8 @@ CREATE TABLE events (
   format                    ENUM('OFFLINE','ONLINE') NOT NULL DEFAULT 'OFFLINE' COMMENT 'Hình thức tổ chức',
   location                  VARCHAR(255) NULL COMMENT 'Địa điểm (bắt buộc nếu OFFLINE — enforce ở app)',
   online_link               VARCHAR(255) NULL COMMENT 'Link online (bắt buộc nếu ONLINE — enforce ở app)',
-  start_at                  DATETIME(3)  NOT NULL COMMENT 'Thời điểm bắt đầu',
-  end_at                    DATETIME(3)  NOT NULL COMMENT 'Thời điểm kết thúc (app: end_at > start_at)',
+  start_at                  DATETIME(3)  NULL COMMENT 'Thời điểm bắt đầu (chỉ được trống ở bản nháp nhân bản)',
+  end_at                    DATETIME(3)  NULL COMMENT 'Thời điểm kết thúc (app: end_at > start_at)',
   register_open_at          DATETIME(3)  NULL COMMENT 'Mở đăng ký (mặc định lúc Publish)',
   register_close_at         DATETIME(3)  NULL COMMENT 'Đóng đăng ký (mặc định = start_at)',
   ticket_price              BIGINT       NOT NULL DEFAULT 0 COMMENT 'Giá vé VNĐ (≥ 0); khóa sau khi có registration',
@@ -126,7 +126,9 @@ CREATE TABLE events (
   KEY idx_events_status_register (status, register_open_at, register_close_at),
   CONSTRAINT fk_events_category FOREIGN KEY (category_id) REFERENCES categories (id),
   CONSTRAINT fk_events_created_by FOREIGN KEY (created_by) REFERENCES users (id),
-  CONSTRAINT fk_events_updated_by FOREIGN KEY (updated_by) REFERENCES users (id)
+  CONSTRAINT fk_events_updated_by FOREIGN KEY (updated_by) REFERENCES users (id),
+  CONSTRAINT ck_events_schedule CHECK (
+    status IN ('DRAFT','CANCELLED') OR (start_at IS NOT NULL AND end_at IS NOT NULL))
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
   COMMENT='Sự kiện (thiết lập gộp trong bảng events)';
 
@@ -301,7 +303,7 @@ CREATE TABLE email_logs (
   recipient        VARCHAR(150) NOT NULL COMMENT 'Email người nhận',
   registration_id  BIGINT       NULL COMMENT 'FK đăng ký liên quan (nếu có)',
   event_id         BIGINT       NULL COMMENT 'FK sự kiện liên quan (nếu có)',
-  reminder_mark    VARCHAR(20)  NOT NULL COMMENT 'Mốc chống trùng: ONCE / R1 / R2',
+  reminder_mark    VARCHAR(20)  NOT NULL COMMENT 'Mốc chống trùng: ONCE / R@<phút epoch của mốc nhắc>',
   send_status      ENUM('SENT','FAILED','SKIPPED') NOT NULL COMMENT 'Kết quả gửi',
   error_message    VARCHAR(500) NULL COMMENT 'Chi tiết lỗi khi FAILED (debug)',
   created_at       DATETIME(3)  NOT NULL COMMENT 'Thời điểm ghi log',

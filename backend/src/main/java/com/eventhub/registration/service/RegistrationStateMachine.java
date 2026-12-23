@@ -34,7 +34,7 @@ public class RegistrationStateMachine {
     public void assertTransition(RegistrationStatus from, RegistrationStatus to) {
         Set<RegistrationStatus> allowed = transitions.getOrDefault(from, EnumSet.noneOf(RegistrationStatus.class));
         if (!allowed.contains(to)) {
-            throw new BusinessException(MsgCode.MSG_12);
+            throw new BusinessException(MsgCode.REGISTRATION_INVALID_STATE);
         }
     }
 }
