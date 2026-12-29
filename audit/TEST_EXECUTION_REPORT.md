@@ -10,7 +10,7 @@ Ngày 23/12/2026, chạy lại unit, integration, E2E ngày 29/12/2026 sau khi s
 | Unit backend | `mvn verify` | 16/16 |
 | Unit frontend | `npm test` | 35/35 |
 | Integration/API | `mvn verify` | 56/56 trên MySQL thật |
-| E2E | `npm run e2e` | 17/17 (14 kịch bản và 3 bước đăng nhập) trên bản build |
+| E2E | `npm run e2e` | 18/18 (15 kịch bản và 3 bước đăng nhập) trên bản build |
 | Bảo mật | IT phân quyền, `npm audit` | 8 IT đạt; 0 lỗ hổng thư viện frontend |
 | Hiệu năng | Script tạm: 50 luồng, 20 giây, 8 API | 0 lỗi; p95 cao nhất 433 ms, chậm nhất 772 ms |
 | Migration | Schema gốc + dữ liệu → chạy script → so với schema mới | Cấu trúc giống hệt, không mất dòng (cả hai script) |
@@ -55,6 +55,13 @@ Do AI tự thực hiện trên hệ thống chạy thật (trình duyệt Edge, 
 | Bản demo công khai qua Cloudflare Tunnel | E2E 17/17; đăng nhập từ origin lạ bị chặn 403; API quản trị không có token trả 401 |
 
 Lượt đầu có 3 ca hỏng do dữ liệu và cách chọn nút của kịch bản, đã sửa kịch bản. Lỗi thật tìm được: B-42.
+
+| Cài từ bản clone sạch bằng `demo-tunnel.ps1`, MySQL có mật khẩu root | Đạt: tự build, E2E 18/18 qua link công khai |
+| Dừng script bằng Ctrl+C | Đạt: backend, giao diện và tunnel đều tắt |
+| Các bước macOS/Linux trong README, chạy bằng bash trên Windows | Đạt; chưa chạy trên máy macOS hoặc Linux |
+| Quét QR bằng camera: trình duyệt dùng video quay đúng mã trên vé (`e2e/camera.spec.ts`) | Đạt, không báo trùng khi vé còn trong khung |
+| 12 loại email qua máy chủ SMTP cục bộ có STARTTLS và đăng nhập | Đạt: nội dung, link công khai, ảnh QR đính kèm |
+| Máy chủ SMTP ngừng rồi chạy lại | Đăng ký không bị ảnh hưởng; email nhắc lịch gửi lại được; các email khác ghi FAILED và không gửi lại |
 
 Lượt đầu qua link công khai có 2 ca hỏng vì kiểm thử ghi cứng `localhost`; đã đổi sang so với địa chỉ đang kiểm. Một lượt khác hỏng 1 ca do chạy hai bộ E2E cùng lúc, dùng chung file phiên đăng nhập; chạy riêng thì đạt.
 

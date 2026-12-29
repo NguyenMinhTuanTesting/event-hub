@@ -10,11 +10,11 @@ Toàn bộ backend (Spring Boot, 206 file Java), frontend (React), SQL, Docker C
 
 | Nhóm | Tổng | PASS | PARTIAL | FAIL | NOT IMPLEMENTED | NOT TESTED | BLOCKED |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| Chức năng (FR) | 30 | 25 | 5 | 0 | 0 | 0 | 0 |
+| Chức năng (FR) | 30 | 29 | 1 | 0 | 0 | 0 | 0 |
 | Quy tắc nghiệp vụ (BR) | 20 | 20 | 0 | 0 | 0 | 0 | 0 |
 | Phi chức năng (NFR) | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
 | Công nghệ (BRD §12) | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
-| **Tổng** | **61** | **52** | **8** | **0** | **0** | **0** | **1** |
+| **Tổng** | **61** | **56** | **4** | **0** | **0** | **0** | **1** |
 
 Chi tiết: [REQUIREMENT_TRACEABILITY_MATRIX.md](REQUIREMENT_TRACEABILITY_MATRIX.md).
 
@@ -37,7 +37,7 @@ Chi tiết: [REQUIREMENT_TRACEABILITY_MATRIX.md](REQUIREMENT_TRACEABILITY_MATRIX
 | Đồng thời | Bán vượt chỗ | Có test cho đăng ký, thu tiền, check-in, mã phiếu |
 | Bảo mật | Khóa JWT trong mã nguồn; token của tài khoản khóa vẫn dùng được | Đã sửa; chưa giới hạn đăng nhập sai |
 | Dữ liệu | Seed ghi giờ Việt Nam vào cột hiểu là UTC | Seed đã sửa; dữ liệu cũ không tự sửa |
-| Kiểm thử | 6 unit test | 121 test tự động |
+| Kiểm thử | 6 unit test | 122 test tự động |
 
 ## Rủi ro còn lại
 
