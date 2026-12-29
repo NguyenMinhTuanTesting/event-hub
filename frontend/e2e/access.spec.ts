@@ -27,14 +27,14 @@ test('sai mật khẩu ở lại trang đăng nhập và báo lỗi chung', asyn
 
   await page.getByLabel('Mật khẩu', { exact: true }).fill(accounts.admin.password)
   await page.locator('form').getByRole('button', { name: 'Đăng nhập' }).click()
-  await expect(page).toHaveURL(/localhost:\d+\/quan-tri$/)
+  await expect(page).toHaveURL('/quan-tri')
 })
 
 test('đăng xuất từ trang cần đăng nhập về trang chủ', async ({ page }) => {
   await login(page, accounts.checkin)
   await page.getByRole('button', { name: /^Tài khoản/ }).click()
   await page.getByRole('menuitem', { name: 'Đăng xuất' }).click()
-  await expect(page).toHaveURL(/localhost:\d+\/$/)
+  await expect(page).toHaveURL('/')
   await expect(page.getByRole('link', { name: 'Đăng nhập' })).toBeVisible()
 })
 
