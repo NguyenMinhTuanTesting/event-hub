@@ -19,7 +19,9 @@ public class EventStateMachine {
         transitions.put(EventStatus.DRAFT, EnumSet.of(EventStatus.PUBLISHED, EventStatus.CANCELLED));
         transitions.put(EventStatus.PUBLISHED, EnumSet.of(
                 EventStatus.HIDDEN, EventStatus.ONGOING, EventStatus.CANCELLED));
-        transitions.put(EventStatus.HIDDEN, EnumSet.of(EventStatus.PUBLISHED, EventStatus.CANCELLED));
+        // Đang ẩn thì kết thúc thẳng, không qua ONGOING vì ONGOING hiện công khai
+        transitions.put(EventStatus.HIDDEN, EnumSet.of(
+                EventStatus.PUBLISHED, EventStatus.COMPLETED, EventStatus.CANCELLED));
         transitions.put(EventStatus.ONGOING, EnumSet.of(EventStatus.COMPLETED));
         transitions.put(EventStatus.COMPLETED, EnumSet.noneOf(EventStatus.class));
         transitions.put(EventStatus.CANCELLED, EnumSet.noneOf(EventStatus.class));

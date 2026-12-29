@@ -113,6 +113,7 @@ CREATE TABLE events (
   noshow_penalty_enabled    BOOLEAN      NOT NULL DEFAULT TRUE COMMENT 'Phạt NoShow (meaningful khi price = 0)',
   status                    ENUM('DRAFT','PUBLISHED','HIDDEN','ONGOING','COMPLETED','CANCELLED')
                             NOT NULL DEFAULT 'DRAFT' COMMENT 'Trạng thái vòng đời sự kiện',
+  unlisted                  BOOLEAN      NOT NULL DEFAULT FALSE COMMENT 'Kết thúc khi đang ẩn: không hiện công khai',
   cancel_reason             VARCHAR(255) NULL COMMENT 'Lý do hủy (bắt buộc khi CANCELLED)',
   created_at                DATETIME(3)  NOT NULL COMMENT 'Thời điểm tạo',
   updated_at                DATETIME(3)  NOT NULL COMMENT 'Thời điểm cập nhật gần nhất',

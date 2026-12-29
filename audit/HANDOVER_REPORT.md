@@ -8,7 +8,7 @@
 ## Cần làm khi nhận bàn giao
 
 1. Đặt `APP_JWT_SECRET` (tối thiểu 32 byte) ở mọi môi trường. Để trống thì khởi động lại là mọi người phải đăng nhập lại.
-2. Database đã có dữ liệu: sao lưu, rồi chạy **một lần** `docs/sql/migrations/2026-12-audit-review.sql` trước khi khởi động bản mới. Database mới thì dùng `schema.sql`, không cần chạy.
+2. Database đã có dữ liệu: sao lưu, rồi chạy **một lần** `docs/sql/migrations/2026-12-audit-review.sql`, rồi `2026-12-hidden-event-completion.sql` trước khi khởi động bản mới. Database mới thì dùng `schema.sql`, không cần chạy. **Lưu ý:** sau nâng cấp, sự kiện đang ẩn đã qua giờ kết thúc sẽ tự đóng, vé chưa check-in thành Vắng mặt và có thể bị trừ điểm uy tín. Script thứ hai có sẵn câu SELECT để rà trước.
 3. Sự kiện demo từ seed cũ hiển thị lệch +7 giờ. Script không tự sửa vì không phân biệt được với dữ liệu đã nhập lại.
 4. Bản công khai phải bật profile `mail`. Ở profile mặc định, email chỉ ghi ra log, kể cả link đặt lại mật khẩu.
 5. Windows báo `Unable to establish loopback connection`: xem README.
@@ -25,7 +25,7 @@
 | Số thập phân ở trường số nguyên | Trả 400 thay vì tự cắt |
 | Mới | `/events/{id}/reviews`, `/settings/organization`, `/admin/events/{id}/cancel-summary`, `/admin/events/{id}/registrations[/counts\|/export]`, `/cashier/registrations/{code}`, `/ledger/summary`, `/ledger/events` |
 
-Database: `events.start_at`, `end_at` cho phép trống ở bản nháp (kèm ràng buộc CHECK); nhãn `email_logs.reminder_mark` đổi định dạng.
+Database: `events.start_at`, `end_at` cho phép trống ở bản nháp (kèm ràng buộc CHECK); nhãn `email_logs.reminder_mark` đổi định dạng; thêm cột `events.unlisted`. API chi tiết vé có thêm `eventPageVisible`.
 
 ## Cần BA xác nhận
 
@@ -33,7 +33,6 @@ Hành vi hiện tại được giữ theo cách đọc sát tài liệu nhất. 
 
 | Mã | Vấn đề | Tài liệu | Hiện tại |
 | --- | --- | --- | --- |
-| **Q-02** | Sự kiện Hidden qua giờ kết thúc | BRD §8 không có Hidden → Ongoing; BR-15 yêu cầu NoShow | Ở nguyên Hidden, vé vẫn Hợp lệ. Admin phải hiện lại sự kiện |
 | Q-03 | Công nghệ | BRD §12 ghi Python + Django; repo là Spring Boot + React | Giữ theo repo |
 | Q-04 | Thông báo khi quét vé Waitlisted hoặc NoShow; lượt Waitlisted khi sự kiện kết thúc | SRS không quy định | Từ chối; lượt chờ nằm ở tab "Đang hiệu lực" |
 | Q-05 | Tiền phạt khi khách tự hủy trước rồi Admin mới hủy sự kiện | UC-14 và BR-13 diễn đạt khác nhau | Khóa 0đ |
@@ -49,12 +48,13 @@ Hành vi hiện tại được giữ theo cách đọc sát tài liệu nhất. 
 | Ngày | Nội dung | Người quyết định |
 | --- | --- | --- |
 | 29/12/2026 | Q-01: Admin hủy sự kiện thì vé có phí đã check-in được hoàn đủ, vé miễn phí đã check-in chuyển Đã hủy; cả hai nhận EM-08 | Người yêu cầu audit. BA cần cập nhật BR-13 (nêu rõ lượt CheckedIn có phí) và BRD §8: thêm CheckedIn → RefundPending, CheckedIn → Cancelled |
+| 29/12/2026 | Q-02: sự kiện ẩn tự kết thúc đúng giờ, vé chưa check-in thành Vắng mặt, sự kiện vẫn không hiện công khai | Người yêu cầu audit giao chọn phương án; đã làm theo đề xuất. BA cần thêm Hidden → Completed vào BRD §8 |
 
 ## Việc tiếp theo
 
 | Việc | Người phụ trách |
 | --- | --- |
-| Trả lời Q-02 trước UAT; cập nhật BRD §8 | BA |
+| Cập nhật BR-13 và BRD §8 theo các quyết định trên; trả lời Q-03 đến Q-11 | BA |
 | Review nhánh, so với `deploy`, quyết định push và merge | Dev lead |
 | Chạy Docker, SMTP, HTTPS trên staging | DevOps |
 | UAT, camera trên iOS và Android | QA |

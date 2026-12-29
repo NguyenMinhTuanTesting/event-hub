@@ -2,6 +2,7 @@ package com.eventhub.it;
 
 import com.eventhub.event.entity.Event;
 import com.eventhub.user.entity.User;
+import com.fasterxml.jackson.databind.JsonNode;
 import org.junit.jupiter.api.Test;
 
 import java.time.Duration;
@@ -46,6 +47,59 @@ class SchedulerIT extends IntegrationTestBase {
         assertThat(statusOf(present)).isEqualTo("CHECKED_IN");
         runJobs();
         assertThat(count("SELECT COUNT(*) FROM reputation_logs")).as("chạy lại không trừ điểm lần hai").isEqualTo(1);
+    }
+
+    /** Q-02: sự kiện ẩn kết thúc đúng giờ, ghi vắng mặt, nhưng không lúc nào hiện ra công khai. */
+    @Test
+    void hiddenEventCompletesWithoutBecomingPublic() throws Exception {
+        Event event = event(0, 5);
+        User absentUser = attendee();
+        User presentUser = attendee();
+        String absent = register(absentUser, event);
+        String present = register(presentUser, event);
+        String path = "/events/" + event.getId();
+        assertThat(get("/my/registrations/" + present, presentUser).data().path("eventPageVisible").asBoolean()).isTrue();
+        post("/admin" + path + "/hide", admin, null).ok();
+
+        goTo(event.getStartAt());
+        runJobs();
+        assertThat(eventStatus(event)).as("không qua ONGOING vì trạng thái này công khai").isEqualTo("HIDDEN");
+        post("/checkin/events/" + event.getId() + "/scan", staff, Map.of("code", present)).ok();
+        goTo(event.getEndAt().minusSeconds(1));
+        runJobs();
+        assertThat(statusOf(absent)).isEqualTo("CONFIRMED");
+
+        goTo(event.getEndAt());
+        runJobs();
+        runJobs();
+        assertThat(eventStatus(event)).isEqualTo("COMPLETED");
+        assertThat(statusOf(absent)).isEqualTo("NO_SHOW");
+        assertThat(statusOf(present)).isEqualTo("CHECKED_IN");
+        assertThat(count("SELECT COUNT(*) FROM reputation_logs")).isEqualTo(1);
+
+        assertThat(get(path, null).status()).isEqualTo(404);
+        assertThat(get(path, presentUser).status()).isEqualTo(404);
+        assertThat(get(path + "/reviews", null).status()).isEqualTo(404);
+        assertThat(get("/events", null).ok().data().path("totalElements").asInt()).isZero();
+        assertThat(get("/admin/events?status=COMPLETED", admin).ok().data().path("totalElements").asInt()).isEqualTo(1);
+        assertThat(get("/admin/dashboard", admin).ok().data().path("checkInRate").asDouble()).isEqualTo(0.5);
+        JsonNode ticket = get("/my/registrations/" + present, presentUser).ok().data();
+        assertThat(ticket.path("eventPageVisible").asBoolean()).isFalse();
+        post("/my/registrations/" + present + "/feedback", presentUser, Map.of("rating", 5)).ok();
+
+        long copy = post("/admin" + path + "/clone", admin, null).ok().data().path("id").asLong();
+        assertThat(count("SELECT COUNT(*) FROM events WHERE id = ? AND unlisted", copy)).as("bản sao không bị ẩn").isZero();
+    }
+
+    /** Sự kiện công khai vẫn hiện trong danh sách sau khi kết thúc. */
+    @Test
+    void publicEventStaysListedAfterCompletion() throws Exception {
+        Event event = event(0, 5);
+        goTo(event.getEndAt());
+        runJobs();
+        assertThat(eventStatus(event)).isEqualTo("COMPLETED");
+        assertThat(get("/events/" + event.getId(), null).status()).isEqualTo(200);
+        assertThat(get("/events", null).ok().data().path("totalElements").asInt()).isEqualTo(1);
     }
 
     @Test

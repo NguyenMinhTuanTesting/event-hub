@@ -1,6 +1,6 @@
 # Báo cáo thực thi kiểm thử
 
-Ngày 23/12/2026, chạy lại unit, integration, E2E ngày 29/12/2026 sau khi sửa B-39 và B-40, Windows 11, JDK 21, MySQL 8.4 (instance riêng cổng 3316, không dùng dữ liệu có sẵn), Microsoft Edge.
+Ngày 23/12/2026, chạy lại unit, integration, E2E ngày 29/12/2026 sau khi sửa B-39, B-40 và B-41, Windows 11, JDK 21, MySQL 8.4 (instance riêng cổng 3316, không dùng dữ liệu có sẵn), Microsoft Edge.
 
 | Loại | Lệnh | Kết quả |
 | --- | --- | --- |
@@ -9,11 +9,11 @@ Ngày 23/12/2026, chạy lại unit, integration, E2E ngày 29/12/2026 sau khi s
 | Lint | `npm run lint` | 0 lỗi, 1 cảnh báo có từ bản gốc (fast refresh ở `AuthContext`) |
 | Unit backend | `mvn verify` | 16/16 |
 | Unit frontend | `npm test` | 35/35 |
-| Integration/API | `mvn verify` | 54/54 trên MySQL thật |
+| Integration/API | `mvn verify` | 56/56 trên MySQL thật |
 | E2E | `npm run e2e` | 16/16 (13 kịch bản và 3 bước đăng nhập) trên bản build |
 | Bảo mật | IT phân quyền, `npm audit` | 8 IT đạt; 0 lỗ hổng thư viện frontend |
 | Hiệu năng | Script tạm: 50 luồng, 20 giây, 8 API | 0 lỗi; p95 cao nhất 433 ms, chậm nhất 772 ms |
-| Migration | Schema gốc + dữ liệu → chạy script → so với schema mới | Cấu trúc giống hệt, không mất dòng |
+| Migration | Schema gốc + dữ liệu → chạy script → so với schema mới | Cấu trúc giống hệt, không mất dòng (cả hai script) |
 | Hồi quy | Chạy lại probe của bản gốc | Các điểm sai đã đúng, xem BUG_FIX_LOG |
 
 Bản gốc: 6 unit test backend, không có integration, frontend không có test.

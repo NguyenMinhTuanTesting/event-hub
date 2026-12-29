@@ -104,6 +104,10 @@ public class Event extends AbstractAuditEntity {
     @Column(nullable = false, length = 20)
     private EventStatus status = EventStatus.DRAFT;
 
+    /** Sự kiện kết thúc khi đang ẩn: COMPLETED nhưng vẫn chỉ Admin xem được. */
+    @Column(nullable = false)
+    private Boolean unlisted = false;
+
     @Column(name = "cancel_reason", length = 255)
     private String cancelReason;
 }
