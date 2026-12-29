@@ -26,6 +26,14 @@ class RegistrationStateMachineTest {
     }
 
     @Test
+    void allowsCheckedInToRefundPendingButNotCancelled() {
+        assertDoesNotThrow(() -> stateMachine.assertTransition(
+                RegistrationStatus.CHECKED_IN, RegistrationStatus.REFUND_PENDING));
+        assertThrows(BusinessException.class, () -> stateMachine.assertTransition(
+                RegistrationStatus.CHECKED_IN, RegistrationStatus.CANCELLED));
+    }
+
+    @Test
     void rejectsCheckedInToConfirmed() {
         BusinessException ex = assertThrows(BusinessException.class,
                 () -> stateMachine.assertTransition(

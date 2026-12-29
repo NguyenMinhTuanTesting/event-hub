@@ -61,3 +61,9 @@ Do hai lượt review riêng trên bản đã sửa. Một số là lỗi có s�
 | B-36 | Low | Bấm đúp đăng ký tài khoản báo lỗi chung thay vì MSG-02 | IT `doubleSubmit…` |
 | B-37 | Low | Giao diện: trang cuối rỗng, hai tab hai tài khoản, ngày sai trên URL làm trắng trang, báo khóa đã hết hạn, kết quả quét lỗi thiếu tên khách, link tới sự kiện ẩn, lọc ngày lệch 00:00 | E2E cho URL sai; IT cho tên khách; còn lại đọc code |
 | B-38 | Low | Nhãn trạng thái khó đọc, số tiền thống kê bị thu nhỏ, icon sao chép phóng to theo QR | E2E phát hiện lỗi icon; còn lại soát ảnh chụp |
+
+## Sau quyết định ngày 29/12/2026
+
+| Mã | Mức | Lỗi | Sửa | Kiểm chứng |
+| --- | --- | --- | --- | --- |
+| B-39 | High | Admin hủy sự kiện thì vé có phí đã check-in không được hoàn, khách không nhận email | Vé chuyển sang chờ hoàn, khóa tiền phạt 0đ, gửi EM-08, tính vào bảng tóm tắt trước khi hủy. Khách vẫn không tự hủy được sau check-in | IT `cancelEventRefundsPaidTicketsAlreadyCheckedIn`, `cancelEventLeavesFreeCheckedInTicketsUntouched` |

@@ -33,7 +33,7 @@ Hành vi hiện tại được giữ theo cách đọc sát tài liệu nhất. 
 
 | Mã | Vấn đề | Tài liệu | Hiện tại |
 | --- | --- | --- | --- |
-| **Q-01** | Hủy sự kiện khi đã có người check-in (check-in mở trước giờ bắt đầu). Vé có phí đã check-in có được hoàn và báo email không? | UC-18.3 nói mọi lượt đã thu tiền; BR-13 chỉ nói lượt Confirmed | Không hoàn, không báo |
+| **Q-01** | Vé **miễn phí** đã check-in khi Admin hủy sự kiện có bị hủy và nhận email không? | BR-13: lượt còn lại chuyển Cancelled, gửi email cho tất cả; BRD §8 coi CheckedIn là trạng thái cuối | Giữ "Đã check-in", không gửi email |
 | **Q-02** | Sự kiện Hidden qua giờ kết thúc | BRD §8 không có Hidden → Ongoing; BR-15 yêu cầu NoShow | Ở nguyên Hidden, vé vẫn Hợp lệ. Admin phải hiện lại sự kiện |
 | Q-03 | Công nghệ | BRD §12 ghi Python + Django; repo là Spring Boot + React | Giữ theo repo |
 | Q-04 | Thông báo khi quét vé Waitlisted hoặc NoShow; lượt Waitlisted khi sự kiện kết thúc | SRS không quy định | Từ chối; lượt chờ nằm ở tab "Đang hiệu lực" |
@@ -44,6 +44,12 @@ Hành vi hiện tại được giữ theo cách đọc sát tài liệu nhất. 
 | Q-09 | Rời danh sách chờ có bị hạn tự hủy không? | UC-10.2 và UC-09 khác nhau | Không bị |
 | Q-10 | Mã giao dịch chuyển khoản có bắt buộc không? | UC-14.6 và §12 khác nhau | Không bắt buộc |
 | Q-11 | Định dạng mã đăng ký và tài khoản demo | AGENTS.md khác repo | Giữ theo repo |
+
+### Đã quyết định
+
+| Ngày | Nội dung | Người quyết định |
+| --- | --- | --- |
+| 29/12/2026 | Admin hủy sự kiện thì vé có phí đã check-in được hoàn đủ và nhận EM-08 (phần có phí của Q-01) | Người yêu cầu audit. Cần cập nhật BR-13 và bảng chuyển trạng thái BRD §8: thêm CheckedIn → RefundPending |
 
 ## Việc tiếp theo
 

@@ -134,6 +134,58 @@ class EventAdminIT extends IntegrationTestBase {
         await().untilAsserted(() -> assertThat(emails.ofType("EM-08")).hasSize(3));
     }
 
+    /** Hủy trước giờ bắt đầu khi đã mở check-in: vé có phí đã check-in vẫn được hoàn đủ và nhận email. */
+    @Test
+    void cancelEventRefundsPaidTicketsAlreadyCheckedIn() throws Exception {
+        Event event = event(100_000, 5);
+        User guest = attendee();
+        String checkedIn = register(guest, event);
+        pay(checkedIn).ok();
+        String confirmed = register(attendee(), event);
+        pay(confirmed).ok();
+        goTo(event.getStartAt().minus(30, ChronoUnit.MINUTES));
+        checkIn(event, checkedIn);
+        assertThat(post("/my/registrations/" + checkedIn + "/cancel", guest, "{}").code())
+                .as("khách đã check-in không tự hủy được").isEqualTo("REGISTRATION_INVALID_STATE");
+        assertThat(statusOf(checkedIn)).isEqualTo("CHECKED_IN");
+
+        JsonNode summary = get("/admin/events/" + event.getId() + "/cancel-summary", admin).ok().data();
+        assertThat(summary.path("paidTickets").asInt()).isEqualTo(2);
+        assertThat(summary.path("refundTotal").asLong()).isEqualTo(200_000);
+        assertThat(summary.path("otherRegistrations").asInt()).isZero();
+
+        post("/admin/events/" + event.getId() + "/cancel", admin, "{\"reason\":\"Mất điện\"}").ok();
+        assertThat(statusOf(checkedIn)).isEqualTo("REFUND_PENDING");
+        assertThat(statusOf(confirmed)).isEqualTo("REFUND_PENDING");
+        await().untilAsserted(() -> assertThat(emails.ofType("EM-08")).hasSize(2)
+                .allSatisfy(mail -> assertThat(mail.text()).contains("hoàn đủ")));
+
+        String refund = "/cashier/registrations/" + checkedIn + "/confirm-refund";
+        assertThat(post(refund, cashier, "{\"penaltyAmount\":1000,\"penaltyReason\":\"x\",\"method\":\"CASH\"}").code())
+                .isEqualTo("PENALTY_LOCKED");
+        assertThat(post(refund, cashier, "{\"penaltyAmount\":0,\"method\":\"CASH\"}").ok()
+                .data().path("payout").path("refundAmount").asLong()).isEqualTo(100_000);
+        assertThat(statusOf(checkedIn)).isEqualTo("REFUNDED");
+    }
+
+    @Test
+    void cancelEventLeavesFreeCheckedInTicketsUntouched() throws Exception {
+        Event event = event(0, 5);
+        String code = register(attendee(), event);
+        goTo(event.getStartAt().minus(30, ChronoUnit.MINUTES));
+        checkIn(event, code);
+        JsonNode summary = get("/admin/events/" + event.getId() + "/cancel-summary", admin).ok().data();
+        assertThat(summary.path("paidTickets").asInt()).isZero();
+        assertThat(summary.path("otherRegistrations").asInt()).isZero();
+        post("/admin/events/" + event.getId() + "/cancel", admin, "{\"reason\":\"Mất điện\"}").ok();
+        assertThat(statusOf(code)).isEqualTo("CHECKED_IN");
+    }
+
+    private void checkIn(Event event, String code) throws Exception {
+        post("/checkin/events/" + event.getId() + "/scan", staff, Map.of("code", code)).ok();
+        assertThat(statusOf(code)).isEqualTo("CHECKED_IN");
+    }
+
     @Test
     void cloneLeavesTimesBlankAndCannotBePublished() throws Exception {
         Event event = event(0, 5);

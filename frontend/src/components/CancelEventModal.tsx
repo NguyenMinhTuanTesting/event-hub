@@ -43,7 +43,7 @@ export function CancelEventModal({
               description={
                 <>
                   <div>
-                    {s.paidTickets} vé đã thu tiền chuyển sang chờ hoàn, tổng phải hoàn{' '}
+                    {s.paidTickets} vé đã thu tiền (kể cả vé đã check-in) chuyển sang chờ hoàn, tổng phải hoàn{' '}
                     <strong>
                       <MoneyText value={s.refundTotal} />
                     </strong>{' '}
