@@ -2,7 +2,7 @@
 
 ## Trạng thái
 
-- Nhánh cục bộ `audit/event-hub-comprehensive-review`, tạo từ `main` (`d62f41e`). **Chưa push, chưa tạo PR** theo chỉ đạo tập trung chạy cục bộ trước.
+- Nhánh tạo từ `main` (`d62f41e`), gửi review bằng PR vào `main`. Tóm tắt: [GHI-CHU-THAY-DOI](../docs/GHI-CHU-THAY-DOI.md).
 - Chạy cục bộ: xem [README](../README.md). Tài khoản demo giữ nguyên.
 
 ## Cần làm khi nhận bàn giao

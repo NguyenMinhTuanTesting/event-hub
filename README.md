@@ -236,6 +236,7 @@ event-hub/
 
 ## Tài liệu thêm
 
+- [docs/GHI-CHU-THAY-DOI.md](docs/GHI-CHU-THAY-DOI.md) — thay đổi so với bản `main` cũ  
 - [docs/PLAN-DB.md](docs/PLAN-DB.md) — mô hình dữ liệu  
 - [docs/PLAN-BE.md](docs/PLAN-BE.md) — API & sprint BE  
 - [docs/PLAN-FE.md](docs/PLAN-FE.md) — màn hình & sprint FE  
