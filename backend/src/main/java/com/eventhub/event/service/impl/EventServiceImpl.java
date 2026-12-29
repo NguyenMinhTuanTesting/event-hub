@@ -61,6 +61,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Stream;
 import java.util.stream.Collectors;
 
 @Service
@@ -79,6 +80,14 @@ public class EventServiceImpl implements EventService {
 
     private static final Set<RegistrationStatus> OPEN_REGISTRATIONS = EnumSet.of(
             RegistrationStatus.WAITLISTED, RegistrationStatus.PENDING_PAYMENT, RegistrationStatus.CONFIRMED);
+
+    /** Các lượt đã thu tiền được hoàn khi Admin hủy sự kiện. */
+    private static final Set<RegistrationStatus> REFUNDABLE = EnumSet.of(
+            RegistrationStatus.CONFIRMED, RegistrationStatus.CHECKED_IN);
+
+    private static final Set<RegistrationStatus> CLOSED_WHEN_CANCELLED = EnumSet.of(
+            RegistrationStatus.WAITLISTED, RegistrationStatus.PENDING_PAYMENT,
+            RegistrationStatus.CONFIRMED, RegistrationStatus.CHECKED_IN);
 
     private final EventRepository eventRepository;
     private final CategoryRepository categoryRepository;
@@ -234,15 +243,19 @@ public class EventServiceImpl implements EventService {
     public EventCancelSummaryVO cancelSummary(Long id) {
         eventStateMachine.assertTransition(findOrThrow(id).getStatus(), EventStatus.CANCELLED);
         long open = registrationRepository.countByEventAndStatuses(id, OPEN_REGISTRATIONS);
-        List<Long> paidIds = registrationRepository
-                .findByEventAndStatus(id, RegistrationStatus.CONFIRMED).stream()
+        List<Registration> confirmed = registrationRepository.findByEventAndStatus(id, RegistrationStatus.CONFIRMED);
+        List<Registration> checkedIn = registrationRepository.findByEventAndStatus(id, RegistrationStatus.CHECKED_IN);
+        List<Long> paidIds = Stream.concat(confirmed.stream(), checkedIn.stream())
                 .filter(EventServiceImpl::isPaid).map(Registration::getId).toList();
+        long paidConfirmed = confirmed.stream().filter(EventServiceImpl::isPaid).count();
         long refundTotal = paidIds.isEmpty() ? 0 : receiptRepository.findByRegistrationIdIn(paidIds).stream()
                 .mapToLong(r -> r.getAmount()).sum();
-        return new EventCancelSummaryVO(paidIds.size(), refundTotal, open - paidIds.size());
+        return new EventCancelSummaryVO(paidIds.size(), refundTotal, open - paidConfirmed);
     }
 
-    /** BR-13. */
+    /**
+     * BR-13. Vé có phí đã check-in cũng được hoàn đủ (UC-18.3); vé miễn phí đã check-in giữ nguyên.
+     */
     @Override
     @Transactional
     public EventCancelResult cancel(Long id, EventCancelDTO dto) {
@@ -254,8 +267,11 @@ public class EventServiceImpl implements EventService {
         eventRepository.save(event);
 
         long refundPending = 0;
-        for (Registration reg : registrationRepository.findByEventAndStatusForUpdate(id, OPEN_REGISTRATIONS)) {
-            boolean refundable = reg.getStatus() == RegistrationStatus.CONFIRMED && isPaid(reg);
+        for (Registration reg : registrationRepository.findByEventAndStatusForUpdate(id, CLOSED_WHEN_CANCELLED)) {
+            boolean refundable = REFUNDABLE.contains(reg.getStatus()) && isPaid(reg);
+            if (reg.getStatus() == RegistrationStatus.CHECKED_IN && !refundable) {
+                continue;
+            }
             closeForCancelledEvent(reg, refundable, dto.getReason());
             refundPending += refundable ? 1 : 0;
         }

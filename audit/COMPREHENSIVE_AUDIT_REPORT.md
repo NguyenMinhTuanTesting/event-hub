@@ -1,6 +1,6 @@
 # Báo cáo audit tổng hợp EventHub
 
-**Kết luận:** các lỗi nghiêm trọng tìm thấy đã được sửa và kiểm chứng trên máy cục bộ. Hệ thống sẵn sàng cho UAT, **chưa sẵn sàng cho production**: chưa chạy Docker, chưa gửi email thật, chưa thử camera trên điện thoại, và còn hai quyết định nghiệp vụ ảnh hưởng tiền và trạng thái vé.
+**Kết luận:** các lỗi nghiêm trọng tìm thấy đã được sửa và kiểm chứng trên máy cục bộ. Hệ thống sẵn sàng cho UAT, **chưa sẵn sàng cho production**: chưa chạy Docker, chưa gửi email thật, chưa thử camera trên điện thoại, và còn quyết định nghiệp vụ ảnh hưởng trạng thái vé (Q-01, Q-02).
 
 ## Phạm vi
 
@@ -23,7 +23,7 @@ Chi tiết: [REQUIREMENT_TRACEABILITY_MATRIX.md](REQUIREMENT_TRACEABILITY_MATRIX
 | Mức | Đã sửa | Còn lại |
 | --- | --- | --- |
 | Critical | 2 | 0 |
-| High | 9 | 0 |
+| High | 10 | 0 |
 | Medium | 21 | 0 |
 | Low | 6 | 0 |
 
@@ -37,14 +37,14 @@ Chi tiết: [REQUIREMENT_TRACEABILITY_MATRIX.md](REQUIREMENT_TRACEABILITY_MATRIX
 | Đồng thời | Bán vượt chỗ | Có test cho đăng ký, thu tiền, check-in, mã phiếu |
 | Bảo mật | Khóa JWT trong mã nguồn; token của tài khoản khóa vẫn dùng được | Đã sửa; chưa giới hạn đăng nhập sai |
 | Dữ liệu | Seed ghi giờ Việt Nam vào cột hiểu là UTC | Seed đã sửa; dữ liệu cũ không tự sửa |
-| Kiểm thử | 6 unit test | 115 test tự động |
+| Kiểm thử | 6 unit test | 118 test tự động |
 
 ## Rủi ro còn lại
 
 | Rủi ro | Mức | Xử lý | Người phụ trách |
 | --- | --- | --- | --- |
 | Khóa JWT cũ còn trong lịch sử Git | Cao nếu đã deploy bản cũ | Đặt `APP_JWT_SECRET` mới ở mọi môi trường | DevOps |
-| Hủy sự kiện sau khi có người check-in: vé đó không được hoàn | Cao | Q-01 | BA |
+| Hủy sự kiện: khách vé miễn phí đã check-in không nhận email | Thấp | Q-01 | BA |
 | Dò mật khẩu không giới hạn | Trung bình | E-01 | Chủ dự án |
 | Nhánh `deploy` có thể xung đột khi gộp | Trung bình | Dev so sánh trước khi merge | Dev lead |
 | Thay đổi lớn (275 file), khó review một lần | Trung bình | Review theo từng commit | Dev lead |

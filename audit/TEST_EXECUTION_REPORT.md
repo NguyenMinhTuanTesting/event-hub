@@ -1,15 +1,15 @@
 # Báo cáo thực thi kiểm thử
 
-Ngày 23/12/2026, Windows 11, JDK 21, MySQL 8.4 (instance riêng cổng 3316, không dùng dữ liệu có sẵn), Microsoft Edge.
+Ngày 23/12/2026, chạy lại unit, integration, E2E ngày 29/12/2026 sau khi sửa B-39, Windows 11, JDK 21, MySQL 8.4 (instance riêng cổng 3316, không dùng dữ liệu có sẵn), Microsoft Edge.
 
 | Loại | Lệnh | Kết quả |
 | --- | --- | --- |
 | Build backend | `mvn verify` | Thành công |
 | Build frontend | `npm run build` | Thành công |
 | Lint | `npm run lint` | 0 lỗi, 1 cảnh báo có từ bản gốc (fast refresh ở `AuthContext`) |
-| Unit backend | `mvn verify` | 15/15 |
+| Unit backend | `mvn verify` | 16/16 |
 | Unit frontend | `npm test` | 35/35 |
-| Integration/API | `mvn verify` | 52/52 trên MySQL thật |
+| Integration/API | `mvn verify` | 54/54 trên MySQL thật |
 | E2E | `npm run e2e` | 16/16 (13 kịch bản và 3 bước đăng nhập) trên bản build |
 | Bảo mật | IT phân quyền, `npm audit` | 8 IT đạt; 0 lỗ hổng thư viện frontend |
 | Hiệu năng | Script tạm: 50 luồng, 20 giây, 8 API | 0 lỗi; p95 cao nhất 433 ms, chậm nhất 772 ms |
@@ -28,6 +28,7 @@ Bản gốc: 6 unit test backend, không có integration, frontend không có te
 | E2E lần đầu | 1 lỗi | Lộ lỗi CSS thật ở mã QR, đã sửa code |
 | E2E, 3 lần | Hết giờ | Máy quá tải do nhiều trình duyệt và đăng nhập lặp lại. Đổi sang dùng chung phiên, 2 luồng. Không nới thời gian chờ |
 | E2E cổng 5175 | 8 lỗi | Backend chạy thử chưa cho phép cổng này (CORS). Lỗi cấu hình chạy thử |
+| IT `EventAdminIT` (29/12) | 1 lỗi | Test mới kỳ vọng mã 400, hệ thống trả 409 `REGISTRATION_INVALID_STATE` đúng thiết kế. Sửa kỳ vọng rồi chạy lại riêng lớp này: 13/13; 41 ca còn lại đạt ở lượt chạy trước, code chính không đổi |
 
 ## BLOCKED và NOT TESTED
 
