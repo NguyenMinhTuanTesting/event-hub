@@ -52,9 +52,11 @@ Do AI tự thực hiện trên hệ thống chạy thật (trình duyệt Edge, 
 | Hủy sự kiện khi đã check-in; sự kiện ẩn tự kết thúc và không lộ công khai; nhân bản, xóa nháp | Đạt |
 | Danh mục, tài khoản nội bộ, khóa tài khoản | Đạt, giữ lại thành `e2e/admin.spec.ts` |
 | Quên mật khẩu (link lấy từ log), ghi chú điều chỉnh, bản in phiếu | Đạt |
-| Truy cập qua tên miền `*.trycloudflare.com` (giả lập header) | Đạt; tên miền và origin lạ bị chặn 403 |
+| Bản demo công khai qua Cloudflare Tunnel | E2E 17/17; đăng nhập từ origin lạ bị chặn 403; API quản trị không có token trả 401 |
 
 Lượt đầu có 3 ca hỏng do dữ liệu và cách chọn nút của kịch bản, đã sửa kịch bản. Lỗi thật tìm được: B-42.
+
+Lượt đầu qua link công khai có 2 ca hỏng vì kiểm thử ghi cứng `localhost`; đã đổi sang so với địa chỉ đang kiểm. Một lượt khác hỏng 1 ca do chạy hai bộ E2E cùng lúc, dùng chung file phiên đăng nhập; chạy riêng thì đạt.
 
 ## Giới hạn đã biết
 

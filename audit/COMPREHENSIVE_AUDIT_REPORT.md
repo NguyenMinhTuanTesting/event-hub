@@ -12,9 +12,9 @@ Toàn bộ backend (Spring Boot, 206 file Java), frontend (React), SQL, Docker C
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Chức năng (FR) | 30 | 25 | 5 | 0 | 0 | 0 | 0 |
 | Quy tắc nghiệp vụ (BR) | 20 | 20 | 0 | 0 | 0 | 0 | 0 |
-| Phi chức năng (NFR) | 10 | 7 | 2 | 0 | 1 | 0 | 0 |
+| Phi chức năng (NFR) | 10 | 7 | 3 | 0 | 0 | 0 | 0 |
 | Công nghệ (BRD §12) | 1 | 0 | 0 | 0 | 0 | 0 | 1 |
-| **Tổng** | **61** | **52** | **7** | **0** | **1** | **0** | **1** |
+| **Tổng** | **61** | **52** | **8** | **0** | **0** | **0** | **1** |
 
 Chi tiết: [REQUIREMENT_TRACEABILITY_MATRIX.md](REQUIREMENT_TRACEABILITY_MATRIX.md).
 

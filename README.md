@@ -55,7 +55,7 @@ frontend (:5173→80) ──proxy──► backend (:8080) ──► mysql (:330
 
 - Docker + Docker Compose
 
-## Chạy bằng Docker (khuyến nghị demo)
+## Chạy bằng Docker
 
 ```bash
 docker compose up --build
@@ -124,6 +124,68 @@ App: http://localhost:5173 (proxy tự chuyển `/api` và `/files` sang BE).
 
 Backend chạy cổng khác 8080: chép `frontend/.env.example` thành `.env.local` và sửa `VITE_PROXY_TARGET`.
 
+## Deploy bản demo miễn phí (Cloudflare Tunnel)
+
+Cách này cho một địa chỉ `https://….trycloudflare.com` mở được từ mọi nơi, không cần tài khoản hay tên miền. Hệ thống vẫn chạy trên
+máy của bạn, Cloudflare chỉ chuyển tiếp. Hợp để demo; **không dùng cho dữ liệu thật**.
+
+Vercel và Cloudflare Pages chỉ chạy được phần giao diện, không chạy được backend Java và MySQL.
+
+### Windows, chạy bằng một lệnh
+
+1. Cài JDK 21, Maven 3.9+, Node.js 20+, MySQL 8 và cloudflared:
+
+   ```powershell
+   winget install --id Cloudflare.cloudflared
+   ```
+
+2. Mở cửa sổ PowerShell mới ở thư mục gốc của repo. Nếu MySQL có mật khẩu root thì đặt trước:
+
+   ```powershell
+   $env:MYSQL_PWD = 'mat-khau-root'
+   ```
+
+3. Lần đầu, nạp dữ liệu demo và chạy. **`-ResetData` xóa toàn bộ database `eventhub` đang có.**
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File scripts\demo-tunnel.ps1 -ResetData
+   ```
+
+4. Chờ dòng `Địa chỉ demo:` rồi gửi link đó cho người xem. Nhấn Ctrl+C để dừng.
+
+Các lần sau bỏ `-ResetData` để giữ dữ liệu. Sau khi kéo code mới thì thêm `-Rebuild`. Nếu chưa có `mysql` trong PATH, thêm
+`-Mysql "C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe"`. Xem các tùy chọn khác: `Get-Help .\scripts\demo-tunnel.ps1 -Full`.
+
+### macOS, Linux
+
+1. Nạp dữ liệu: chạy lần lượt `docs/sql/schema.sql`, `seed.sql`, `demo.sql` (xóa dữ liệu cũ).
+2. Build: `mvn -f backend/pom.xml -DskipTests package` và `cd frontend && npm ci && npm run build`.
+3. Mở tunnel trước để lấy địa chỉ, giữ cửa sổ này mở:
+
+   ```bash
+   cloudflared tunnel --url http://127.0.0.1:5173
+   ```
+
+4. Chạy backend với địa chỉ vừa nhận, rồi chạy giao diện ở cửa sổ khác:
+
+   ```bash
+   export APP_FRONTEND_URL=https://dia-chi-vua-nhan.trycloudflare.com
+   export APP_JWT_SECRET=$(openssl rand -base64 48)
+   java -jar backend/target/event-hub-backend-0.0.1-SNAPSHOT.jar --server.address=127.0.0.1 --app.cors.origins=$APP_FRONTEND_URL
+   ```
+
+   ```bash
+   cd frontend && npm run preview -- --host 127.0.0.1
+   ```
+
+### Lưu ý
+
+- Địa chỉ đổi mỗi lần chạy và hết tác dụng khi tắt máy hoặc máy ngủ.
+- Ai có link đều đăng nhập được bằng [tài khoản demo](#tài-khoản-demo-seed), kể cả quản trị. Đừng nhập thông tin thật.
+- Email chỉ ghi vào `backend/target/demo-logs/backend.out.log`, kể cả link đặt lại mật khẩu.
+- Quét QR bằng camera cần HTTPS nên phải mở bằng link công khai, không dùng `http://<địa-chỉ-IP>`.
+- Đăng nhập báo `Invalid CORS request`: backend đang chạy với địa chỉ cũ. Dừng và chạy lại.
+
 ## Kiểm thử
 
 ```bash
@@ -141,7 +203,7 @@ npm test      # unit test (vitest)
 npm run e2e   # Playwright trên hệ thống đang chạy, cần backend + frontend + dữ liệu seed
 ```
 
-E2E tạo sự kiện và tài khoản thật trong database đang nối tới, chỉ chạy với database dev. `E2E_BASE_URL` đổi địa chỉ frontend,
+E2E tạo sự kiện và tài khoản thật trong database đang nối tới, chỉ chạy với database dev, mỗi lúc một lượt. `E2E_BASE_URL` đổi địa chỉ frontend,
 `E2E_CHANNEL=msedge` (hoặc `chrome`) dùng trình duyệt có sẵn thay cho Chromium của Playwright.
 
 ## Tài khoản demo (seed)
@@ -162,6 +224,8 @@ event-hub/
 ├── backend/           # Spring Boot API + Dockerfile
 ├── frontend/          # React SPA + Dockerfile + nginx.conf
 ├── docs/              # SQL, plan, wireframe
+├── scripts/           # demo-tunnel.ps1: deploy bản demo
+├── audit/             # Báo cáo audit, truy vết yêu cầu, bàn giao
 ├── docker-compose.yml # mysql + backend + frontend
 └── README.md
 ```

@@ -7,9 +7,9 @@ Nguồn: BRD.md, SRS.md. Đường dẫn backend tính từ `backend/src/main/ja
 | Trạng thái | Số yêu cầu |
 | --- | --- |
 | PASS | 52 |
-| PARTIAL | 7 |
+| PARTIAL | 8 |
 | FAIL | 0 |
-| NOT IMPLEMENTED | 1 |
+| NOT IMPLEMENTED | 0 |
 | NOT TESTED | 0 |
 | BLOCKED | 1 |
 | **Tổng** | **61** |
@@ -75,5 +75,5 @@ Nguồn: BRD.md, SRS.md. Đường dẫn backend tính từ `backend/src/main/ja
 | NFR-07 | BRD §10 | < 2 giây với 50 người | Danh sách phân trang | 50 luồng, 20 giây, 8 API: chậm nhất 0,77 giây, 0 lỗi | `audit/TEST_EXECUTION_REPORT.md` | PARTIAL | Đo trên máy cục bộ, dữ liệu nhỏ | Đo lại trên staging |
 | NFR-08 | BRD §10 | Múi giờ Việt Nam | Mọi mốc thời gian | Lưu UTC, hiển thị UTC+7; unit test đi và về | `config/TimezoneConfig`<br>`utils/datetime.ts` | PASS | — | — |
 | NFR-09 | BRD §10 | Tác vụ 5 phút, không trùng email | Chạy lại an toàn | IT `remindersAreSentOnce…`, `rescheduledEvent…`, `lateRegistration…` | `scheduler/EventHubScheduler` | PASS | — | — |
-| NFR-10 | BRD §10 | Deploy online, HTTPS, sao lưu | Có bản demo online | Có seed và tài khoản demo; chưa deploy, chưa có sao lưu | `docker-compose.yml` | NOT IMPLEMENTED | Cần hạ tầng; Docker daemon trên máy kiểm thử không chạy | Chủ dự án quyết định hạ tầng |
+| NFR-10 | BRD §10 | Deploy online, HTTPS, sao lưu | Có bản demo online | Đã mở bản demo HTTPS bằng Cloudflare Quick Tunnel, E2E 17/17 qua link công khai | `scripts/demo-tunnel.ps1`<br>`docker-compose.yml` | PARTIAL | Link tạm, chỉ chạy khi máy chủ demo bật; chưa có sao lưu; Docker chưa chạy thử | Chủ dự án quyết định hạ tầng lâu dài |
 | BRD §12 | BRD §12 | Công nghệ Python + Django | Django | Repo dùng Spring Boot + React | — | BLOCKED | Lệch tài liệu; người yêu cầu đã chỉ đạo phát triển tiếp trên repo | BA cập nhật BRD (Q-03) |
