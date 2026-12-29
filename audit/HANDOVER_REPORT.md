@@ -33,7 +33,6 @@ Hành vi hiện tại được giữ theo cách đọc sát tài liệu nhất. 
 
 | Mã | Vấn đề | Tài liệu | Hiện tại |
 | --- | --- | --- | --- |
-| **Q-01** | Vé **miễn phí** đã check-in khi Admin hủy sự kiện có bị hủy và nhận email không? | BR-13: lượt còn lại chuyển Cancelled, gửi email cho tất cả; BRD §8 coi CheckedIn là trạng thái cuối | Giữ "Đã check-in", không gửi email |
 | **Q-02** | Sự kiện Hidden qua giờ kết thúc | BRD §8 không có Hidden → Ongoing; BR-15 yêu cầu NoShow | Ở nguyên Hidden, vé vẫn Hợp lệ. Admin phải hiện lại sự kiện |
 | Q-03 | Công nghệ | BRD §12 ghi Python + Django; repo là Spring Boot + React | Giữ theo repo |
 | Q-04 | Thông báo khi quét vé Waitlisted hoặc NoShow; lượt Waitlisted khi sự kiện kết thúc | SRS không quy định | Từ chối; lượt chờ nằm ở tab "Đang hiệu lực" |
@@ -49,13 +48,13 @@ Hành vi hiện tại được giữ theo cách đọc sát tài liệu nhất. 
 
 | Ngày | Nội dung | Người quyết định |
 | --- | --- | --- |
-| 29/12/2026 | Admin hủy sự kiện thì vé có phí đã check-in được hoàn đủ và nhận EM-08 (phần có phí của Q-01) | Người yêu cầu audit. Cần cập nhật BR-13 và bảng chuyển trạng thái BRD §8: thêm CheckedIn → RefundPending |
+| 29/12/2026 | Q-01: Admin hủy sự kiện thì vé có phí đã check-in được hoàn đủ, vé miễn phí đã check-in chuyển Đã hủy; cả hai nhận EM-08 | Người yêu cầu audit. BA cần cập nhật BR-13 (nêu rõ lượt CheckedIn có phí) và BRD §8: thêm CheckedIn → RefundPending, CheckedIn → Cancelled |
 
 ## Việc tiếp theo
 
 | Việc | Người phụ trách |
 | --- | --- |
-| Trả lời Q-01, Q-02 trước UAT | BA |
+| Trả lời Q-02 trước UAT; cập nhật BRD §8 | BA |
 | Review nhánh, so với `deploy`, quyết định push và merge | Dev lead |
 | Chạy Docker, SMTP, HTTPS trên staging | DevOps |
 | UAT, camera trên iOS và Android | QA |

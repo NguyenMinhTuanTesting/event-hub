@@ -6,8 +6,8 @@ Nguồn: BRD.md, SRS.md. Đường dẫn backend tính từ `backend/src/main/ja
 
 | Trạng thái | Số yêu cầu |
 | --- | --- |
-| PASS | 48 |
-| PARTIAL | 11 |
+| PASS | 50 |
+| PARTIAL | 9 |
 | FAIL | 0 |
 | NOT IMPLEMENTED | 1 |
 | NOT TESTED | 0 |
@@ -34,7 +34,7 @@ Nguồn: BRD.md, SRS.md. Đường dẫn backend tính từ `backend/src/main/ja
 | FR-16 | BRD §5; UC-16, SC-18/19 | Quét QR hoặc nhập mã | Camera điện thoại; nhập tay; tự mở lại sau 3 giây | Nhập tay đã kiểm E2E; nội dung QR đã kiểm ở API (`acceptsQrAndTypedCode…`) | `checkin/service/impl/CheckInServiceImpl`<br>`pages/checkin/CheckinScanPage` | PARTIAL | NOT TESTED: camera trên điện thoại thật (cần HTTPS) | QA kiểm trên iOS và Android |
 | FR-17 | BRD §5; UC-16 | Kết quả check-in | MSG-30…37 đúng thứ tự và màu, kèm tên khách | IT `returnsSpecificMessageForEachFailure`; unit rule 11 ca, `scanTone` 9 ca | `checkin/rule`<br>`pages/checkin/scanTone.ts` | PASS | Lượt Waitlisted/NoShow không có trong bảng | BA xác nhận (Q-04) |
 | FR-18 | BRD §5; UC-17, SC-22 | Tạo, sửa sự kiện | 4 nhóm trường, mặc định, khóa giá/hình thức khi có đăng ký | IT `createValidatesEachField`, `lockedFields…`, `changingTimeNotifies…`; E2E tạo và đăng | `event/service/EventValidator`<br>`pages/admin/AdminEventFormPage` | PASS | Bản gốc nhận hạn đăng ký sau giờ bắt đầu | Đã sửa (B-12) |
-| FR-19 | BRD §5; UC-18, SC-21 | Đăng, ẩn, hủy, nhân bản, xóa | Tóm tắt trước khi hủy; bản sao trống thời gian | IT `cancelEventHandlesEveryRegistration`, `cancelEventRefundsPaidTicketsAlreadyCheckedIn`, `cloneLeavesTimesBlank…`, `deleteOnlyDraft…`; E2E hủy | `event/service/impl/EventServiceImpl`<br>`components/CancelEventModal` | PARTIAL | Vé miễn phí đã check-in không bị hủy, không nhận email | BA quyết định (Q-01) |
+| FR-19 | BRD §5; UC-18, SC-21 | Đăng, ẩn, hủy, nhân bản, xóa | Tóm tắt trước khi hủy; bản sao trống thời gian | IT `cancelEventHandlesEveryRegistration`, `cancelEventRefundsPaidTicketsAlreadyCheckedIn`, `cancelEventCancelsAndEmailsFreeTicketsAlreadyCheckedIn`, `cloneLeavesTimesBlank…`, `deleteOnlyDraft…`; E2E hủy | `event/service/impl/EventServiceImpl`<br>`components/CancelEventModal` | PASS | Bản gốc bỏ sót vé đã check-in khi hủy sự kiện | Đã sửa (B-39, B-40) |
 | FR-20 | BRD §5; UC-19, SC-23 | Danh sách người đăng ký, Excel | Bộ đếm, lọc, đủ 9 cột, xuất theo bộ lọc | IT `registrationListAndExportFollowStatusFilter`; E2E tải file | `registration/service/EventRegistrationQueryService`<br>`report/service/ExcelWriter` | PASS | — | — |
 | FR-21 | BRD §5; UC-20, SC-24 | Danh mục | Tên không trùng; đang dùng chỉ được ẩn | IT `categoryRules` | `category/service/impl/CategoryServiceImpl` | PASS | — | — |
 | FR-22 | BRD §5; UC-21, SC-24 | Tài khoản nội bộ, khóa/mở | Chỉ tạo Thu ngân/Check-in; không tự khóa; khóa có hiệu lực ngay | IT `adminCreatesOnlyStaffAccounts`, `lockedAccountLosesAccessImmediately` | `user/service/impl/AdminUserServiceImpl` | PASS | Bản gốc cho tạo thêm ADMIN | Đã sửa (B-04) |
@@ -58,7 +58,7 @@ Nguồn: BRD.md, SRS.md. Đường dẫn backend tính từ `backend/src/main/ja
 | BR-10 | BRD §7 | Hủy lượt chưa trả tiền: Cancelled | Theo BRD §7 | `cancellingPromotesWaitlist…` | `registration/service/impl/RegistrationServiceImpl` | PASS | — | — |
 | BR-11 | BRD §7 | Hủy vé đã thu: RefundPending, phạt trong khoảng | Theo BRD §7 | `refundValidatesPenalty` | `cashier/service/impl/CashierServiceImpl` | PASS | — | — |
 | BR-12 | BRD §7 | Hoàn 0đ vẫn lập phiếu chi | Theo BRD §7 | `fullPenaltyStillCreatesZeroPayout` | `cashier/service/impl/CashierServiceImpl` | PASS | — | — |
-| BR-13 | BRD §7 | Admin hủy sự kiện: hoàn đủ, báo tất cả | Theo BRD §7 | `cancelEventHandlesEveryRegistration`, `cancelEventRefundsPaidTicketsAlreadyCheckedIn`; E2E | `event/service/impl/EventServiceImpl` | PARTIAL | Vé có phí đã check-in: đã hoàn đủ. Vé miễn phí đã check-in: giữ nguyên, không email | BA quyết định (Q-01) |
+| BR-13 | BRD §7 | Admin hủy sự kiện: hoàn đủ, báo tất cả | Theo BRD §7 | `cancelEventHandlesEveryRegistration`, `cancelEventRefundsPaidTicketsAlreadyCheckedIn`, `cancelEventCancelsAndEmailsFreeTicketsAlreadyCheckedIn`; E2E | `event/service/impl/EventServiceImpl` | PASS | BRD §8 chưa có bước chuyển từ CheckedIn | Đã sửa (B-39, B-40); BA cập nhật BRD §8 |
 | BR-14 | BRD §7 | Khung giờ check-in, 1 lần/vé | Theo BRD §7 | `doubleScanRaceSucceedsOnce`, unit `windowBoundaries` | `checkin/rule/CheckInWindowRule` | PASS | — | — |
 | BR-15 | BRD §7 | Kết thúc: NoShow | Theo BRD §7 | `eventLifecycleAndNoShow` | `scheduler/impl/JobTasks` | PARTIAL | Không áp dụng được cho sự kiện Hidden | BA quyết định (Q-02) |
 | BR-16 | BRD §7 | Phạt vắng mặt sự kiện miễn phí | Theo BRD §7 | `thirdNoShow…` | `reputation/ReputationNoShowHandler` | PASS | — | — |

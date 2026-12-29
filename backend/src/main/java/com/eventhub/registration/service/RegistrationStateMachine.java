@@ -25,7 +25,8 @@ public class RegistrationStateMachine {
                 RegistrationStatus.CHECKED_IN, RegistrationStatus.NO_SHOW));
         transitions.put(RegistrationStatus.REFUND_PENDING, EnumSet.of(RegistrationStatus.REFUNDED));
         // Chỉ khi Admin hủy sự kiện (BR-13); khách tự hủy bị SelfCancelPolicy chặn
-        transitions.put(RegistrationStatus.CHECKED_IN, EnumSet.of(RegistrationStatus.REFUND_PENDING));
+        transitions.put(RegistrationStatus.CHECKED_IN, EnumSet.of(
+                RegistrationStatus.CANCELLED, RegistrationStatus.REFUND_PENDING));
         transitions.put(RegistrationStatus.NO_SHOW, EnumSet.noneOf(RegistrationStatus.class));
         transitions.put(RegistrationStatus.CANCELLED, EnumSet.noneOf(RegistrationStatus.class));
         transitions.put(RegistrationStatus.EXPIRED, EnumSet.noneOf(RegistrationStatus.class));
