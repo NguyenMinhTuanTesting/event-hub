@@ -61,7 +61,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Stream;
 import java.util.stream.Collectors;
 
 @Service
@@ -242,19 +241,17 @@ public class EventServiceImpl implements EventService {
     @Override
     public EventCancelSummaryVO cancelSummary(Long id) {
         eventStateMachine.assertTransition(findOrThrow(id).getStatus(), EventStatus.CANCELLED);
-        long open = registrationRepository.countByEventAndStatuses(id, OPEN_REGISTRATIONS);
-        List<Registration> confirmed = registrationRepository.findByEventAndStatus(id, RegistrationStatus.CONFIRMED);
-        List<Registration> checkedIn = registrationRepository.findByEventAndStatus(id, RegistrationStatus.CHECKED_IN);
-        List<Long> paidIds = Stream.concat(confirmed.stream(), checkedIn.stream())
+        long affected = registrationRepository.countByEventAndStatuses(id, CLOSED_WHEN_CANCELLED);
+        List<Long> paidIds = REFUNDABLE.stream()
+                .flatMap(status -> registrationRepository.findByEventAndStatus(id, status).stream())
                 .filter(EventServiceImpl::isPaid).map(Registration::getId).toList();
-        long paidConfirmed = confirmed.stream().filter(EventServiceImpl::isPaid).count();
         long refundTotal = paidIds.isEmpty() ? 0 : receiptRepository.findByRegistrationIdIn(paidIds).stream()
                 .mapToLong(r -> r.getAmount()).sum();
-        return new EventCancelSummaryVO(paidIds.size(), refundTotal, open - paidConfirmed);
+        return new EventCancelSummaryVO(paidIds.size(), refundTotal, affected - paidIds.size());
     }
 
     /**
-     * BR-13. Vé có phí đã check-in cũng được hoàn đủ (UC-18.3); vé miễn phí đã check-in giữ nguyên.
+     * BR-13, UC-18.3: lượt đã thu tiền được hoàn đủ, các lượt còn lại bị hủy, kể cả lượt đã check-in.
      */
     @Override
     @Transactional
@@ -269,9 +266,6 @@ public class EventServiceImpl implements EventService {
         long refundPending = 0;
         for (Registration reg : registrationRepository.findByEventAndStatusForUpdate(id, CLOSED_WHEN_CANCELLED)) {
             boolean refundable = REFUNDABLE.contains(reg.getStatus()) && isPaid(reg);
-            if (reg.getStatus() == RegistrationStatus.CHECKED_IN && !refundable) {
-                continue;
-            }
             closeForCancelledEvent(reg, refundable, dto.getReason());
             refundPending += refundable ? 1 : 0;
         }

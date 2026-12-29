@@ -1,6 +1,6 @@
 # Báo cáo thực thi kiểm thử
 
-Ngày 23/12/2026, chạy lại unit, integration, E2E ngày 29/12/2026 sau khi sửa B-39, Windows 11, JDK 21, MySQL 8.4 (instance riêng cổng 3316, không dùng dữ liệu có sẵn), Microsoft Edge.
+Ngày 23/12/2026, chạy lại unit, integration, E2E ngày 29/12/2026 sau khi sửa B-39 và B-40, Windows 11, JDK 21, MySQL 8.4 (instance riêng cổng 3316, không dùng dữ liệu có sẵn), Microsoft Edge.
 
 | Loại | Lệnh | Kết quả |
 | --- | --- | --- |

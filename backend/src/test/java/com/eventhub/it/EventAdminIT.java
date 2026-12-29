@@ -169,16 +169,24 @@ class EventAdminIT extends IntegrationTestBase {
     }
 
     @Test
-    void cancelEventLeavesFreeCheckedInTicketsUntouched() throws Exception {
+    void cancelEventCancelsAndEmailsFreeTicketsAlreadyCheckedIn() throws Exception {
         Event event = event(0, 5);
-        String code = register(attendee(), event);
+        User guest = attendee();
+        String code = register(guest, event);
         goTo(event.getStartAt().minus(30, ChronoUnit.MINUTES));
         checkIn(event, code);
+        assertThat(post("/my/registrations/" + code + "/cancel", guest, "{}").code())
+                .as("khách đã check-in không tự hủy được").isEqualTo("REGISTRATION_INVALID_STATE");
+
         JsonNode summary = get("/admin/events/" + event.getId() + "/cancel-summary", admin).ok().data();
         assertThat(summary.path("paidTickets").asInt()).isZero();
-        assertThat(summary.path("otherRegistrations").asInt()).isZero();
+        assertThat(summary.path("otherRegistrations").asInt()).isEqualTo(1);
+
         post("/admin/events/" + event.getId() + "/cancel", admin, "{\"reason\":\"Mất điện\"}").ok();
-        assertThat(statusOf(code)).isEqualTo("CHECKED_IN");
+        assertThat(statusOf(code)).isEqualTo("CANCELLED");
+        await().untilAsserted(() -> assertThat(emails.ofType("EM-08")).hasSize(1)
+                .allSatisfy(mail -> assertThat(mail.text()).contains("Mất điện").doesNotContain("hoàn đủ")));
+        assertThat(get("/my/registrations/" + code, guest).ok().data().path("status").asText()).isEqualTo("CANCELLED");
     }
 
     private void checkIn(Event event, String code) throws Exception {

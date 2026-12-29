@@ -66,4 +66,5 @@ Do hai lượt review riêng trên bản đã sửa. Một số là lỗi có s�
 
 | Mã | Mức | Lỗi | Sửa | Kiểm chứng |
 | --- | --- | --- | --- | --- |
-| B-39 | High | Admin hủy sự kiện thì vé có phí đã check-in không được hoàn, khách không nhận email | Vé chuyển sang chờ hoàn, khóa tiền phạt 0đ, gửi EM-08, tính vào bảng tóm tắt trước khi hủy. Khách vẫn không tự hủy được sau check-in | IT `cancelEventRefundsPaidTicketsAlreadyCheckedIn`, `cancelEventLeavesFreeCheckedInTicketsUntouched` |
+| B-39 | High | Admin hủy sự kiện thì vé có phí đã check-in không được hoàn, khách không nhận email | Vé chuyển sang chờ hoàn, khóa tiền phạt 0đ, gửi EM-08, tính vào bảng tóm tắt trước khi hủy. Khách vẫn không tự hủy được sau check-in | IT `cancelEventRefundsPaidTicketsAlreadyCheckedIn` |
+| B-40 | Medium | Admin hủy sự kiện thì vé miễn phí đã check-in giữ nguyên trạng thái, khách không nhận email | Vé chuyển sang Đã hủy, gửi EM-08, tính vào bảng tóm tắt trước khi hủy | IT `cancelEventCancelsAndEmailsFreeTicketsAlreadyCheckedIn` |
