@@ -104,6 +104,8 @@ Biến môi trường thường dùng:
 | `APP_FRONTEND_URL` | Địa chỉ đưa vào link trong email |
 | `APP_CORS_ORIGINS` | Origin được gọi API. Chạy frontend ở cổng khác 5173 phải đặt lại, nếu không đăng nhập báo `Invalid CORS request` |
 | `SPRING_PROFILES_ACTIVE=mail` + `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | Gửi email thật. Mặc định email chỉ ghi ra log |
+| `SMTP_AUTH=true`, `SMTP_STARTTLS=true` | Bắt buộc với máy chủ cần đăng nhập và TLS (thường là cổng 587). Mặc định tắt |
+| `APP_MAIL_FROM` | Địa chỉ người gửi, phải là địa chỉ máy chủ SMTP cho phép |
 
 Database đã có dữ liệu từ phiên bản cũ: sao lưu rồi chạy lần lượt `2026-12-audit-review.sql` và `2026-12-hidden-event-completion.sql` trong `docs/sql/migrations/` trước khi khởi động bản mới.
 
@@ -171,6 +173,7 @@ Các lần sau bỏ `-ResetData` để giữ dữ liệu. Sau khi kéo code mớ
    ```bash
    export APP_FRONTEND_URL=https://dia-chi-vua-nhan.trycloudflare.com
    export APP_JWT_SECRET=$(openssl rand -base64 48)
+   export SPRING_DATASOURCE_PASSWORD='mat-khau-root'
    java -jar backend/target/event-hub-backend-0.0.1-SNAPSHOT.jar --server.address=127.0.0.1 --app.cors.origins=$APP_FRONTEND_URL
    ```
 
@@ -182,7 +185,8 @@ Các lần sau bỏ `-ResetData` để giữ dữ liệu. Sau khi kéo code mớ
 
 - Địa chỉ đổi mỗi lần chạy và hết tác dụng khi tắt máy hoặc máy ngủ.
 - Ai có link đều đăng nhập được bằng [tài khoản demo](#tài-khoản-demo-seed), kể cả quản trị. Đừng nhập thông tin thật.
-- Email chỉ ghi vào `backend/target/demo-logs/backend.out.log`, kể cả link đặt lại mật khẩu.
+- Email chỉ ghi vào `backend/target/demo-logs/backend.out.log`, kể cả link đặt lại mật khẩu. Muốn gửi thật: đặt `SPRING_PROFILES_ACTIVE=mail`
+  và các biến `SMTP_*` ở [bảng trên](#2-backend) trong cùng cửa sổ trước khi chạy script.
 - Quét QR bằng camera cần HTTPS nên phải mở bằng link công khai, không dùng `http://<địa-chỉ-IP>`.
 - Đăng nhập báo `Invalid CORS request`: backend đang chạy với địa chỉ cũ. Dừng và chạy lại.
 
