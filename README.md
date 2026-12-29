@@ -107,6 +107,8 @@ Biến môi trường thường dùng:
 
 Database đã có dữ liệu từ phiên bản cũ: sao lưu rồi chạy lần lượt `2026-12-audit-review.sql` và `2026-12-hidden-event-completion.sql` trong `docs/sql/migrations/` trước khi khởi động bản mới.
 
+Dữ liệu demo: chạy `docs/sql/schema.sql`, `seed.sql` rồi `demo.sql`. Ngày sự kiện tính theo lúc chạy; chạy lại cả ba file để làm mới (xóa toàn bộ dữ liệu cũ).
+
 Windows báo `Unable to establish loopback connection` khi chạy Java: đặt
 `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:/Temp` (thư mục có thật, đường dẫn ngắn).
 

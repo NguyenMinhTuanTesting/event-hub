@@ -20,6 +20,8 @@ export const appTheme: ThemeConfig = {
     colorWarningBorder: '#f0d3a5',
     colorErrorBg: '#fdecea',
     colorErrorBorder: '#f1bdb8',
+    colorInfoBg: '#f5f2ed',
+    colorInfoBorder: '#d6d0c6',
     colorText: '#1c1917',
     colorTextSecondary: '#6b645c',
     colorTextDescription: '#6b645c',
