@@ -10,7 +10,7 @@ Ngày 23/12/2026, chạy lại unit, integration, E2E ngày 29/12/2026 sau khi s
 | Unit backend | `mvn verify` | 16/16 |
 | Unit frontend | `npm test` | 35/35 |
 | Integration/API | `mvn verify` | 56/56 trên MySQL thật |
-| E2E | `npm run e2e` | 16/16 (13 kịch bản và 3 bước đăng nhập) trên bản build |
+| E2E | `npm run e2e` | 17/17 (14 kịch bản và 3 bước đăng nhập) trên bản build |
 | Bảo mật | IT phân quyền, `npm audit` | 8 IT đạt; 0 lỗ hổng thư viện frontend |
 | Hiệu năng | Script tạm: 50 luồng, 20 giây, 8 API | 0 lỗi; p95 cao nhất 433 ms, chậm nhất 772 ms |
 | Migration | Schema gốc + dữ liệu → chạy script → so với schema mới | Cấu trúc giống hệt, không mất dòng (cả hai script) |
@@ -41,6 +41,20 @@ Bản gốc: 6 unit test backend, không có integration, frontend không có te
 | In phiếu | NOT TESTED | Không có máy in | |
 | Tải trên hạ tầng thật | NOT TESTED | Mới đo cục bộ, dữ liệu nhỏ | Staging có dữ liệu lớn |
 | Quét lỗ hổng thư viện Java | NOT TESTED | Repo chưa cài công cụ quét | OWASP Dependency-Check trong CI |
+
+## Nghiệm thu ngày 29/12/2026
+
+Do AI tự thực hiện trên hệ thống chạy thật (trình duyệt Edge, MySQL thật), không thay cho nghiệm thu của người dùng. Phần chờ thời gian được rút ngắn bằng cách lùi giờ sự kiện trong database thử nghiệm.
+
+| Kịch bản | Kết quả |
+| --- | --- |
+| Sau sự kiện: ghi vắng mặt, gửi đánh giá, báo cáo, Excel, dashboard | Đạt |
+| Hủy sự kiện khi đã check-in; sự kiện ẩn tự kết thúc và không lộ công khai; nhân bản, xóa nháp | Đạt |
+| Danh mục, tài khoản nội bộ, khóa tài khoản | Đạt, giữ lại thành `e2e/admin.spec.ts` |
+| Quên mật khẩu (link lấy từ log), ghi chú điều chỉnh, bản in phiếu | Đạt |
+| Truy cập qua tên miền `*.trycloudflare.com` (giả lập header) | Đạt; tên miền và origin lạ bị chặn 403 |
+
+Lượt đầu có 3 ca hỏng do dữ liệu và cách chọn nút của kịch bản, đã sửa kịch bản. Lỗi thật tìm được: B-42.
 
 ## Giới hạn đã biết
 

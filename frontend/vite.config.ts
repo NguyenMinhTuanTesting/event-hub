@@ -8,6 +8,7 @@ export default defineConfig(({ mode }) => {
   return {
     plugins: [react()],
     server: { port: 5173, proxy },
-    preview: { port: 5173, proxy },
+    // Cho phép mở bản build qua Cloudflare Tunnel khi demo
+    preview: { port: 5173, proxy, allowedHosts: ['.trycloudflare.com'] },
   }
 })
