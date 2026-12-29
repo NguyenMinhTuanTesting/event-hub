@@ -1,6 +1,6 @@
 # Báo cáo audit tổng hợp EventHub
 
-**Kết luận:** các lỗi nghiêm trọng tìm thấy đã được sửa và kiểm chứng trên máy cục bộ. Hệ thống sẵn sàng cho UAT, **chưa sẵn sàng cho production**: chưa chạy Docker, chưa gửi email thật và chưa thử camera trên điện thoại.
+**Kết luận:** các lỗi nghiêm trọng tìm thấy đã được sửa và kiểm chứng trên máy cục bộ. Hệ thống sẵn sàng cho UAT, **chưa sẵn sàng cho production**: chưa chạy Docker, chưa gửi thử qua nhà cung cấp email cụ thể, chưa có sao lưu và chưa thử camera trên điện thoại thật.
 
 ## Phạm vi
 
