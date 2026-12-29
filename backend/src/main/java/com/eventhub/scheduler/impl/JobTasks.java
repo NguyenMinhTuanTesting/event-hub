@@ -91,6 +91,7 @@ public class JobTasks {
         }
         eventStateMachine.assertTransition(from, to);
         event.setStatus(to);
+        event.setUnlisted(from == EventStatus.HIDDEN);
         eventRepository.save(event);
         auditService.record(to == EventStatus.ONGOING ? AuditAction.START_EVENT : AuditAction.COMPLETE_EVENT,
                 "EVENT", eventId, Map.of("status", from), Map.of("status", to));

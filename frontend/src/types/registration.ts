@@ -24,6 +24,7 @@ export interface RegistrationDetail {
   eventId: number
   eventTitle: string
   eventStatus: EventStatus
+  eventPageVisible: boolean
   eventFormat: EventFormat
   eventStartAt: string
   eventEndAt: string

@@ -63,6 +63,11 @@ public final class EventSpecifications {
         };
     }
 
+    /** Bỏ các sự kiện đã kết thúc khi đang ẩn. */
+    public static Specification<Event> listed() {
+        return (root, cq, cb) -> cb.isFalse(root.get("unlisted"));
+    }
+
     /**
      * UC-06 "thời gian bắt đầu gần nhất trước": sự kiện chưa kết thúc xếp trước, theo giờ bắt đầu tăng dần;
      * sự kiện đã kết thúc xếp sau, mới nhất trước.

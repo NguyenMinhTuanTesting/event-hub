@@ -19,6 +19,8 @@ public class RegistrationDetailVO {
     private Long eventId;
     private String eventTitle;
     private EventStatus eventStatus;
+    /** false khi sự kiện đang ẩn hoặc đã kết thúc lúc đang ẩn: trang sự kiện chỉ Admin mở được. */
+    private boolean eventPageVisible;
     private EventFormat eventFormat;
     private Instant eventStartAt;
     private Instant eventEndAt;

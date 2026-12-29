@@ -76,10 +76,9 @@ public interface EventRepository extends JpaRepository<Event, Long>, JpaSpecific
     List<Long> findIdsToStart(@Param("now") Instant now);
 
     @Query("""
-            SELECT e.id FROM Event e
-            WHERE e.status = com.eventhub.event.entity.EventStatus.ONGOING AND e.endAt <= :now
+            SELECT e.id FROM Event e WHERE e.status = :status AND e.endAt <= :now
             """)
-    List<Long> findIdsToComplete(@Param("now") Instant now);
+    List<Long> findIdsToComplete(@Param("status") EventStatus status, @Param("now") Instant now);
 
     @Query("""
             SELECT new com.eventhub.cashier.vo.LedgerEventVO(e.id, e.title) FROM Event e

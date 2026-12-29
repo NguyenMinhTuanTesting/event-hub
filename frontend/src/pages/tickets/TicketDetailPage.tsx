@@ -287,7 +287,7 @@ function TicketActions({ ticket }: { ticket: RegistrationDetail }) {
         </>
       ) : null}
       {/* Sự kiện bị ẩn không còn trang công khai, dù vé vẫn dùng được. */}
-      {ticket.eventStatus === 'HIDDEN' ? null : <Link to={`/su-kien/${ticket.eventId}`}>Xem trang sự kiện</Link>}
+      {ticket.eventPageVisible ? <Link to={`/su-kien/${ticket.eventId}`}>Xem trang sự kiện</Link> : null}
 
       <Modal title="Hủy đăng ký" open={cancelOpen} onCancel={() => setCancelOpen(false)} footer={null} destroyOnHidden>
         <Alert

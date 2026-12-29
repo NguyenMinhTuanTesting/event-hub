@@ -6,8 +6,8 @@ Nguồn: BRD.md, SRS.md. Đường dẫn backend tính từ `backend/src/main/ja
 
 | Trạng thái | Số yêu cầu |
 | --- | --- |
-| PASS | 50 |
-| PARTIAL | 9 |
+| PASS | 52 |
+| PARTIAL | 7 |
 | FAIL | 0 |
 | NOT IMPLEMENTED | 1 |
 | NOT TESTED | 0 |
@@ -41,7 +41,7 @@ Nguồn: BRD.md, SRS.md. Đường dẫn backend tính từ `backend/src/main/ja
 | FR-23 | BRD §5; UC-24 | Email đăng ký, phiếu thu, vé, phiếu chi | EM-01…05, EM-10 | Nội dung, thời điểm gửi và email_logs đã kiểm bằng cổng giả lập | `notification/NotificationService`<br>`notification/EmailDispatcher` | PARTIAL | NOT TESTED với SMTP thật | Gửi thử trên staging |
 | FR-24 | BRD §5; UC-25 | Email nhắc lịch | Đúng mốc, không trùng, gửi lại khi lỗi | IT `SchedulerIT` 3 ca nhắc lịch | `scheduler/impl/JobTasks` | PARTIAL | NOT TESTED với SMTP thật | Như trên |
 | FR-25 | BRD §5; UC-24 | Email hủy sự kiện, được đôn, hết hạn | EM-05, EM-06, EM-08 | IT `cancelEventHandles…`, `expiredHoldGoesToNextInLine` | `notification/NotificationService` | PARTIAL | NOT TESTED với SMTP thật | Như trên |
-| FR-26 | BRD §5; UC-25 | Tác vụ tự động | Hết hạn, đôn, chuyển trạng thái, NoShow | IT `eventLifecycleAndNoShow`, `expiredHoldGoesToNextInLine` | `scheduler/impl/SchedulerJobServiceImpl`<br>`scheduler/impl/JobTasks` | PARTIAL | Sự kiện Hidden không bao giờ kết thúc | BA quyết định (Q-02) |
+| FR-26 | BRD §5; UC-25 | Tác vụ tự động | Hết hạn, đôn, chuyển trạng thái, NoShow | IT `eventLifecycleAndNoShow`, `hiddenEventCompletesWithoutBecomingPublic`, `expiredHoldGoesToNextInLine` | `scheduler/impl/SchedulerJobServiceImpl`<br>`scheduler/impl/JobTasks` | PASS | Bản gốc: sự kiện Hidden không bao giờ kết thúc | Đã sửa (B-41); BA cập nhật BRD §8 |
 | FR-27 | BRD §5; UC-11, SC-11 | Đánh giá sự kiện | Chỉ CheckedIn, 1 lần, trong 7 ngày, ≤ 500 ký tự | IT `completedEventReportFeedback…`, `feedbackClosesAfterSevenDays` | `feedback/service/FeedbackPolicy`<br>`pages/tickets/FeedbackPage` | PASS | Giao diện chưa có E2E | Kiểm khi UAT |
 | FR-28 | BRD §5; UC-26 | Điểm uy tín | 3 lần/90 ngày khóa 30 ngày; EM-11 | IT `thirdNoShowWithin90DaysBlocksFreeRegistration` | `reputation/ReputationNoShowHandler` | PASS | Vắng lần 4 khi đang bị khóa có gia hạn không | BA xác nhận (Q-07) |
 | FR-29 | BRD §5; UC-22, SC-20 | Dashboard | 8 số tổng, 5 sự kiện sắp tới, việc cần xử lý, lọc thời gian | IT `completedEventReportFeedbackAndDashboard`; đã xem trên trình duyệt | `report/service/impl/ReportServiceImpl`<br>`pages/admin/AdminDashboardPage` | PASS | — | — |
@@ -60,7 +60,7 @@ Nguồn: BRD.md, SRS.md. Đường dẫn backend tính từ `backend/src/main/ja
 | BR-12 | BRD §7 | Hoàn 0đ vẫn lập phiếu chi | Theo BRD §7 | `fullPenaltyStillCreatesZeroPayout` | `cashier/service/impl/CashierServiceImpl` | PASS | — | — |
 | BR-13 | BRD §7 | Admin hủy sự kiện: hoàn đủ, báo tất cả | Theo BRD §7 | `cancelEventHandlesEveryRegistration`, `cancelEventRefundsPaidTicketsAlreadyCheckedIn`, `cancelEventCancelsAndEmailsFreeTicketsAlreadyCheckedIn`; E2E | `event/service/impl/EventServiceImpl` | PASS | BRD §8 chưa có bước chuyển từ CheckedIn | Đã sửa (B-39, B-40); BA cập nhật BRD §8 |
 | BR-14 | BRD §7 | Khung giờ check-in, 1 lần/vé | Theo BRD §7 | `doubleScanRaceSucceedsOnce`, unit `windowBoundaries` | `checkin/rule/CheckInWindowRule` | PASS | — | — |
-| BR-15 | BRD §7 | Kết thúc: NoShow | Theo BRD §7 | `eventLifecycleAndNoShow` | `scheduler/impl/JobTasks` | PARTIAL | Không áp dụng được cho sự kiện Hidden | BA quyết định (Q-02) |
+| BR-15 | BRD §7 | Kết thúc: NoShow | Theo BRD §7 | `eventLifecycleAndNoShow`, `hiddenEventCompletesWithoutBecomingPublic` | `scheduler/impl/JobTasks` | PASS | Bản gốc không áp dụng cho sự kiện Hidden | Đã sửa (B-41) |
 | BR-16 | BRD §7 | Phạt vắng mặt sự kiện miễn phí | Theo BRD §7 | `thirdNoShow…` | `reputation/ReputationNoShowHandler` | PASS | — | — |
 | BR-17 | BRD §7 | Điều kiện đánh giá | Theo BRD §7 | `feedbackClosesAfterSevenDays` | `feedback/service/FeedbackPolicy` | PASS | — | — |
 | BR-18 | BRD §7 | Không xóa cứng sự kiện có đăng ký | Theo BRD §7 | `deleteOnlyDraftWithoutRegistrations` | `event/service/impl/EventServiceImpl` | PASS | — | — |

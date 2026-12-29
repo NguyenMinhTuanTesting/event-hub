@@ -5,6 +5,7 @@ import com.eventhub.cashier.entity.Receipt;
 import com.eventhub.cashier.repo.PayoutRepository;
 import com.eventhub.cashier.repo.ReceiptRepository;
 import com.eventhub.event.entity.Event;
+import com.eventhub.event.entity.EventStatus;
 import com.eventhub.feedback.entity.Feedback;
 import com.eventhub.feedback.repo.FeedbackRepository;
 import com.eventhub.feedback.service.FeedbackPolicy;
@@ -68,6 +69,7 @@ public class RegistrationViewAssembler {
                 .eventId(event.getId())
                 .eventTitle(event.getTitle())
                 .eventStatus(event.getStatus())
+                .eventPageVisible(event.getStatus() != EventStatus.HIDDEN && !event.getUnlisted())
                 .eventFormat(event.getFormat())
                 .eventStartAt(event.getStartAt())
                 .eventEndAt(event.getEndAt())

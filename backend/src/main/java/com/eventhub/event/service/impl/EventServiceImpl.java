@@ -48,6 +48,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
@@ -115,18 +116,18 @@ public class EventServiceImpl implements EventService {
 
     @Override
     public PageResponse<EventListVO> listPublic(EventQueryDTO query) {
-        return list(query, LISTED_STATUSES, 12);
+        return list(EventSpecifications.fromQuery(query, LISTED_STATUSES).and(EventSpecifications.listed()), query, 12);
     }
 
     @Override
     public PageResponse<EventListVO> listAdmin(EventQueryDTO query) {
-        return list(query, query.getStatus() == null ? null : EnumSet.of(query.getStatus()), 20);
+        Set<EventStatus> statuses = query.getStatus() == null ? null : EnumSet.of(query.getStatus());
+        return list(EventSpecifications.fromQuery(query, statuses), query, 20);
     }
 
-    private PageResponse<EventListVO> list(EventQueryDTO query, Set<EventStatus> statuses, int defaultSize) {
+    private PageResponse<EventListVO> list(Specification<Event> filter, EventQueryDTO query, int defaultSize) {
         Page<Event> page = eventRepository.findAll(
-                EventSpecifications.fromQuery(query, statuses)
-                        .and(EventSpecifications.nearestFirst(Instant.now(appClock))),
+                filter.and(EventSpecifications.nearestFirst(Instant.now(appClock))),
                 PageUtils.of(query.getPage(), query.getSize(), defaultSize, Sort.unsorted()));
         return PageResponse.of(toListVOs(page.getContent()),
                 page.getNumber(), page.getSize(), page.getTotalElements());
@@ -427,7 +428,8 @@ public class EventServiceImpl implements EventService {
 
     private Event findVisible(Long id) {
         Event event = findOrThrow(id);
-        if (ADMIN_ONLY_STATUSES.contains(event.getStatus()) && !isAdmin()) {
+        boolean adminOnly = ADMIN_ONLY_STATUSES.contains(event.getStatus()) || event.getUnlisted();
+        if (adminOnly && !isAdmin()) {
             throw new NotFoundException(MsgCode.EVENT_NOT_FOUND);
         }
         return event;

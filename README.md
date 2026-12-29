@@ -105,7 +105,7 @@ Biến môi trường thường dùng:
 | `APP_CORS_ORIGINS` | Origin được gọi API. Chạy frontend ở cổng khác 5173 phải đặt lại, nếu không đăng nhập báo `Invalid CORS request` |
 | `SPRING_PROFILES_ACTIVE=mail` + `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD` | Gửi email thật. Mặc định email chỉ ghi ra log |
 
-Database đã có dữ liệu từ phiên bản cũ: sao lưu rồi chạy `docs/sql/migrations/2026-12-audit-review.sql` trước khi khởi động bản mới.
+Database đã có dữ liệu từ phiên bản cũ: sao lưu rồi chạy lần lượt `2026-12-audit-review.sql` và `2026-12-hidden-event-completion.sql` trong `docs/sql/migrations/` trước khi khởi động bản mới.
 
 Windows báo `Unable to establish loopback connection` khi chạy Java: đặt
 `JAVA_TOOL_OPTIONS=-Djdk.net.unixdomain.tmpdir=C:/Temp` (thư mục có thật, đường dẫn ngắn).

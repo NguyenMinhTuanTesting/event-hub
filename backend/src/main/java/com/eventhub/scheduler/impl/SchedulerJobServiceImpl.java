@@ -59,9 +59,7 @@ public class SchedulerJobServiceImpl implements SchedulerJobService {
             int started = each("bắt đầu sự kiện",
                     eventRepository.findIdsToStart(now),
                     id -> tasks.transitionEvent(id, EventStatus.PUBLISHED, EventStatus.ONGOING, now) ? 1 : 0);
-            int completed = each("kết thúc sự kiện",
-                    eventRepository.findIdsToComplete(now),
-                    id -> tasks.transitionEvent(id, EventStatus.ONGOING, EventStatus.COMPLETED, now) ? 1 : 0);
+            int completed = complete(EventStatus.ONGOING, now) + complete(EventStatus.HIDDEN, now);
             int noShows = each("đánh dấu vắng mặt",
                     registrationRepository.findNoShowIds(), id -> tasks.markNoShow(id) ? 1 : 0);
             int reminders = 0;
@@ -79,6 +77,11 @@ public class SchedulerJobServiceImpl implements SchedulerJobService {
             result.put("errors", errors);
             log.info("Scheduler run: {}", result);
             return result;
+        }
+
+        private int complete(EventStatus from, Instant now) {
+            return each("kết thúc sự kiện", eventRepository.findIdsToComplete(from, now),
+                    id -> tasks.transitionEvent(id, from, EventStatus.COMPLETED, now) ? 1 : 0);
         }
 
         private int each(String name, List<Long> ids, ToIntFunction<Long> task) {
