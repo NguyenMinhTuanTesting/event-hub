@@ -46,6 +46,7 @@ test('mất mạng khi check-in thì báo lỗi ngay, không treo', async ({ bro
   await page.getByLabel('Mã vé').fill('KHONGCO')
   await page.getByLabel('Mã vé').press('Enter')
   await expect(page.locator('.scan-error')).toContainText('Không kết nối được máy chủ')
+  await page.context().close()
 })
 
 test('URL có ngày hoặc trang sai không làm hỏng trang', async ({ page }) => {
@@ -91,7 +92,8 @@ const publicPaths = ['/', '/su-kien', '/su-kien/1', '/dang-nhap', '/dang-ky', '/
 test('trang công khai không tràn ngang ở 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   for (const path of publicPaths) {
-    await page.goto(path, { waitUntil: 'networkidle' })
+    await page.goto(path)
+    await expect(page.getByRole('heading').first()).toBeVisible()
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     expect(overflow, path).toBeLessThanOrEqual(0)
   }
@@ -121,6 +123,9 @@ test('mọi trang Admin mở được ở 768px, không lỗi console, không tr
     await expect(page.locator('h1').first()).toBeVisible()
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)
     expect(overflow, path).toBeLessThanOrEqual(0)
+    const menuButton = (await page.locator('.ant-layout-sider-zero-width-trigger').boundingBox())!
+    const heading = (await page.locator('h1').first().boundingBox())!
+    expect(menuButton.y + menuButton.height, `${path}: nút menu không che tiêu đề`).toBeLessThanOrEqual(heading.y)
   }
   expect(errors).toEqual([])
 })

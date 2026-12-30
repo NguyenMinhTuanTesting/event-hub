@@ -137,10 +137,10 @@ function StatusSection({ ticket }: { ticket: RegistrationDetail }) {
               key: 'penalty',
               label: 'Tiền phạt',
               children: (
-                <>
+                <span>
                   <MoneyText value={ticket.penaltyAmount} />
                   {ticket.penaltyReason ? ` (${ticket.penaltyReason})` : ''}
-                </>
+                </span>
               ),
             },
             { key: 'refund', label: 'Thực hoàn', children: <MoneyText value={ticket.refundAmount} /> },

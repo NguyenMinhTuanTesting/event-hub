@@ -55,11 +55,11 @@ public class CheckInServiceImpl implements CheckInService {
                 .toList();
     }
 
-    /** UC-16: khóa lượt đăng ký rồi mới kiểm tra, nên hai người quét cùng lúc chỉ một lần thành công. */
+    /** UC-16: khóa sự kiện (chia sẻ) và lượt đăng ký rồi mới kiểm tra, nên hai người quét cùng lúc chỉ một lần thành công. */
     @Override
     @Transactional
     public ScanResultVO scan(Long eventId, ScanRequestDTO dto) {
-        Event event = findEvent(eventId);
+        Event event = usable(eventRepository.findByIdForShare(eventId));
         Registration registration = findTicket(dto).orElse(null);
         Instant now = Instant.now(appClock);
         ruleEngine.evaluate(CheckInContext.builder().event(event).registration(registration).now(now).build());
@@ -84,7 +84,7 @@ public class CheckInServiceImpl implements CheckInService {
 
     @Override
     public CheckInStatsVO stats(Long eventId) {
-        findEvent(eventId);
+        usable(eventRepository.findById(eventId));
         long checkedIn = registrationRepository.countByEventIdAndStatus(eventId, RegistrationStatus.CHECKED_IN);
         long confirmed = registrationRepository.countByEventIdAndStatus(eventId, RegistrationStatus.CONFIRMED);
         return CheckInStatsVO.builder()
@@ -103,8 +103,8 @@ public class CheckInServiceImpl implements CheckInService {
                 : registrationRepository.findByCodeForUpdate(dto.getCode().trim());
     }
 
-    private Event findEvent(Long eventId) {
-        return eventRepository.findById(eventId)
+    private static Event usable(Optional<Event> event) {
+        return event
                 .filter(e -> e.getStatus() != EventStatus.DRAFT && e.getStartAt() != null)
                 .orElseThrow(() -> new NotFoundException(MsgCode.EVENT_NOT_FOUND));
     }

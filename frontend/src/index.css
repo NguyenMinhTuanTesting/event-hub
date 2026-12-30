@@ -78,6 +78,13 @@ button:focus-visible,
   margin-bottom: 24px;
 }
 
+/* Tiêu đề dài viết liền phải xuống dòng, không đẩy trang tràn ngang trên điện thoại. */
+.page-header,
+.stat,
+.page p {
+  overflow-wrap: anywhere;
+}
+
 .page-header h1 {
   margin: 0;
   font-size: 28px;
@@ -446,7 +453,7 @@ a.stat:hover,
   background: #e8f0f2;
 }
 
-.stat > span {
+.stat > span:not(.ant-tag) {
   display: block;
   color: var(--eh-muted);
   font-size: 13px;

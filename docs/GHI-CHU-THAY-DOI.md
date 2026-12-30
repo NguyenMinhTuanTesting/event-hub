@@ -37,7 +37,7 @@ Các câu hỏi chưa chốt (Q-03 đến Q-11) nằm trong [HANDOVER_REPORT](..
 
 ## Thêm mới
 
-- Kiểm thử tự động: backend 16 unit và 56 integration, frontend 35 unit, 15 kịch bản trên trình duyệt.
+- Kiểm thử tự động: backend 16 unit và 58 integration, frontend 35 unit, 15 kịch bản trên trình duyệt.
 - `scripts/demo-tunnel.ps1` và mục "Deploy bản demo miễn phí" trong [README](../README.md).
 - `docs/sql/demo.sql`: dữ liệu demo có ngày tính theo lúc chạy.
 - `audit/`: báo cáo kiểm tra, truy vết 61 yêu cầu (56 đạt, 4 đạt một phần, 1 bị chặn), kết quả kiểm thử, bàn giao.

@@ -35,6 +35,14 @@ public interface EventRepository extends JpaRepository<Event, Long>, JpaSpecific
     @Query("SELECT e FROM Event e WHERE e.id = :id")
     Optional<Event> findByIdForUpdate(@Param("id") Long id);
 
+    /**
+     * Khóa chia sẻ, dùng trước khi khóa một lượt đăng ký mà không sửa sự kiện (quét vé, thu tiền, hoàn tiền).
+     * Mọi nơi đều khóa sự kiện trước, lượt đăng ký sau; làm ngược lại sẽ deadlock với lúc Admin hủy hoặc sửa sự kiện.
+     */
+    @Lock(LockModeType.PESSIMISTIC_READ)
+    @Query("SELECT e FROM Event e WHERE e.id = :id")
+    Optional<Event> findByIdForShare(@Param("id") Long id);
+
     /** UC-05: Published, còn trong hạn đăng ký, sắp diễn ra gần nhất. */
     @Query("SELECT e FROM Event e WHERE" + REGISTRATION_OPEN + " ORDER BY e.startAt, e.id")
     List<Event> findUpcomingOpen(@Param("now") Instant now, Pageable pageable);

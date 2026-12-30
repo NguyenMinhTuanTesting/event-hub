@@ -9,7 +9,7 @@ Ngày 23/12/2026, chạy lại unit, integration, E2E ngày 29/12/2026 sau khi s
 | Lint | `npm run lint` | 0 lỗi, 1 cảnh báo có từ bản gốc (fast refresh ở `AuthContext`) |
 | Unit backend | `mvn verify` | 16/16 |
 | Unit frontend | `npm test` | 35/35 |
-| Integration/API | `mvn verify` | 56/56 trên MySQL thật |
+| Integration/API | `mvn verify` | 58/58 trên MySQL thật (30/12/2026) |
 | E2E | `npm run e2e` | 18/18 (15 kịch bản và 3 bước đăng nhập) trên bản build |
 | Bảo mật | IT phân quyền, `npm audit` | 8 IT đạt; 0 lỗ hổng thư viện frontend |
 | Hiệu năng | Script tạm: 50 luồng, 20 giây, 8 API | 0 lỗi; p95 cao nhất 433 ms, chậm nhất 772 ms |
@@ -68,3 +68,26 @@ Lượt đầu qua link công khai có 2 ca hỏng vì kiểm thử ghi cứng `
 ## Giới hạn đã biết
 
 Nếu giao dịch lập phiếu đầu tiên của ngày bị hủy giữa chừng đúng lúc nhiều người cùng lập phiếu, MySQL có thể báo deadlock. Khi đó thu ngân nhận thông báo "vui lòng tải lại và thử lại" (HTTP 409); không có phiếu nào bị ghi sai. Hiện tượng xuất hiện khi probe cố ý xóa bộ đếm lúc đã có phiếu.
+
+## Kiểm thử lại từ bản clone sạch, ngày 30/12/2026
+
+Làm theo README từ bước tải code trên Windows. Do AI thực hiện, không thay cho nghiệm thu của người dùng.
+
+| Hạng mục | Kết quả |
+| --- | --- |
+| Các bước chạy local trong README | Đạt; 4 địa chỉ trong README đều mở được |
+| Phối hợp 4 vai trò qua API, đối chiếu tiền giữa sổ thu chi, báo cáo và database | 72/72 |
+| Phân quyền (290 tổ hợp), ca biên, tệp tải lên, đồng thời, tính nhất quán dữ liệu | 37/37 sau khi sửa B-43 |
+| Trình diễn 4 cửa sổ trình duyệt | 19/19 |
+| E2E | 18/18 trong 3 lượt liên tiếp |
+| Backend, frontend | 16 unit và 58 integration; 35 unit; lint 0 lỗi |
+
+Các lượt hỏng trước đó:
+
+| Lượt | Nguyên nhân và xử lý |
+| --- | --- |
+| E2E 16/18 | Hai kịch bản tạo trùng email khách; kịch bản 390px chờ `networkidle` quá lâu khi máy tải nặng. Đã sửa kịch bản, chưa chứng minh được nguyên nhân chính xác của ca thứ hai |
+| E2E 17/18 | Database có hơn 20 vé chờ hoàn nên vé mới không ở trang 1. Kịch bản đã đổi sang tìm theo mã |
+| Hủy sự kiện khi đang quét vé, thu tiền | Lỗi thật của hệ thống, đã sửa: B-43 |
+
+Docker vẫn BLOCKED: máy kiểm thử chưa cài WSL.

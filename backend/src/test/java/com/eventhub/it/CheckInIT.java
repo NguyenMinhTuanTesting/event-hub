@@ -5,6 +5,7 @@ import com.eventhub.user.entity.User;
 import org.junit.jupiter.api.Test;
 
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.Callable;
@@ -79,5 +80,35 @@ class CheckInIT extends IntegrationTestBase {
         List<String> codes = concurrently(List.of(task, task, task, task));
         assertThat(codes).containsOnlyOnce("MSG-37");
         assertThat(codes.stream().filter("MSG-36"::equals)).hasSize(3);
+    }
+
+    /** Quét vé từng khóa ngược thứ tự với hủy/sửa sự kiện nên Admin gần như luôn bị báo xung đột khi cửa đang đông. */
+    @Test
+    void adminCanEditAndCancelEventWhileTicketsAreBeingScanned() throws Exception {
+        for (int round = 0; round < 3; round++) {
+            Event event = event(0, 6);
+            List<String> codes = new ArrayList<>();
+            for (int i = 0; i < 6; i++) {
+                codes.add(register(attendee(), event));
+            }
+            goTo(event.getStartAt().minus(30, ChronoUnit.MINUTES));
+            String path = "/admin/events/" + event.getId();
+
+            List<String> editing = concurrently(List.of(
+                    () -> put(path, admin, "{\"capacity\":9}").code(),
+                    () -> scan(event, codes.get(0)).code(), () -> scan(event, codes.get(1)).code(),
+                    () -> scan(event, codes.get(2)).code()));
+            assertThat(editing).as("sửa sự kiện, vòng " + round).doesNotContain("CONFLICT");
+            assertThat(editing.stream().filter("MSG-37"::equals)).hasSize(3);
+
+            List<String> cancelling = concurrently(List.of(
+                    () -> post(path + "/cancel", admin, "{\"reason\":\"Mất điện\"}").code(),
+                    () -> scan(event, codes.get(3)).code(), () -> scan(event, codes.get(4)).code(),
+                    () -> scan(event, codes.get(5)).code()));
+            assertThat(cancelling).as("hủy sự kiện, vòng " + round).contains("MSG-41").doesNotContain("CONFLICT");
+            for (String code : codes) {
+                assertThat(statusOf(code)).isEqualTo("CANCELLED");
+            }
+        }
     }
 }
