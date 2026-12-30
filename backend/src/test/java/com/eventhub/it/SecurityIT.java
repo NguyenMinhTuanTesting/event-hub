@@ -123,7 +123,7 @@ class SecurityIT extends IntegrationTestBase {
         Response unknown = post("/auth/forgot-password", null, Map.of("email", "khongco@test.local")).ok();
         assertThat(known.message()).as("không lộ email có tồn tại").isEqualTo(unknown.message());
         await().untilAsserted(() -> assertThat(emails.ofType("EM-12")).hasSize(1));
-        Matcher matcher = Pattern.compile("/dat-lai-mat-khau/([^\\s\"&<]+)").matcher(emails.ofType("EM-12").get(0).text());
+        Matcher matcher = Pattern.compile("/reset-password/([^\\s\"&<]+)").matcher(emails.ofType("EM-12").get(0).text());
         assertThat(matcher.find()).isTrue();
         Map<String, Object> body = Map.of("token", matcher.group(1), "newPassword", "MatkhauMoi1",
                 "confirmPassword", "MatkhauMoi1");

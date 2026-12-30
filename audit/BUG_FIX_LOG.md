@@ -79,3 +79,4 @@ Do hai lượt review riêng trên bản đã sửa. Một số là lỗi có s�
 | B-44 | Medium | Màn hình hẹp (dưới 992px): nút mở menu che chữ đầu của tiêu đề mọi trang nội bộ | Đưa nút vào thanh đầu trang | Đo 6 trang ở 5 bề rộng; thêm kiểm tra vào `e2e/access.spec.ts` |
 | B-45 | Low | Tên sự kiện dài viết liền làm trang tràn ngang trên điện thoại, cột "Sự kiện" của Admin đẩy các cột khác ra ngoài | Cho xuống dòng ở tiêu đề, đường dẫn, thẻ và bảng | Tên 200 ký tự, 18 trang ở 390px |
 | B-46 | Low | Nhãn trạng thái ở trang chọn sự kiện check-in bị kéo giãn hết chiều ngang; tiền phạt dính liền lý do | Sửa CSS và cách bọc nội dung | Nhãn: đo ở 390px. Tiền phạt: E2E kiểm nội dung "30.000đ (Hủy sát giờ)" |
+| B-47 | Low | Bản chạy qua tunnel chỉ chấp nhận địa chỉ `.trycloudflare.com`, dùng tên miền riêng sẽ bị chặn | Thêm `VITE_ALLOWED_HOST`, script đặt theo `-Hostname` | Gọi giao diện với tên miền lạ và tên miền đã khai báo |

@@ -9,16 +9,16 @@ import { PageOutlet } from './PageOutlet'
 import { UserMenu } from './UserMenu'
 
 const roleLinks: Record<UserRole, { to: string; label: string }> = {
-  ATTENDEE: { to: '/ve-cua-toi', label: 'Vé của tôi' },
-  CASHIER: { to: '/thu-ngan', label: 'Thu ngân' },
+  ATTENDEE: { to: '/my-tickets', label: 'Vé của tôi' },
+  CASHIER: { to: '/cashier', label: 'Thu ngân' },
   CHECKIN: { to: '/check-in', label: 'Check-in' },
-  ADMIN: { to: '/quan-tri', label: 'Quản trị' },
+  ADMIN: { to: '/admin', label: 'Quản trị' },
 }
 
 export function PublicLayout() {
   const { user } = useAuth()
   const [menuOpen, setMenuOpen] = useState(false)
-  const links = [{ to: '/su-kien', label: 'Sự kiện' }, ...(user ? [roleLinks[user.role]] : [])]
+  const links = [{ to: '/events', label: 'Sự kiện' }, ...(user ? [roleLinks[user.role]] : [])]
   const closeMenu = () => setMenuOpen(false)
 
   return (
@@ -50,10 +50,10 @@ export function PublicLayout() {
               <UserMenu />
             ) : (
               <>
-                <Link to="/dang-nhap">
+                <Link to="/login">
                   <Button type="text">Đăng nhập</Button>
                 </Link>
-                <Link to="/dang-ky">
+                <Link to="/register">
                   <Button>Đăng ký</Button>
                 </Link>
               </>
@@ -85,7 +85,7 @@ function EventSearch({ onDone }: { onDone?: () => void }) {
   const navigate = useNavigate()
   const location = useLocation()
   const [params] = useSearchParams()
-  const current = location.pathname === '/su-kien' ? (params.get('q') ?? '') : ''
+  const current = location.pathname === '/events' ? (params.get('q') ?? '') : ''
 
   return (
     <Input.Search
@@ -97,7 +97,7 @@ function EventSearch({ onDone }: { onDone?: () => void }) {
       onSearch={(value, _, info) => {
         const q = value.trim()
         if (info?.source === 'clear' && !current) return
-        navigate(q ? `/su-kien?q=${encodeURIComponent(q)}` : '/su-kien')
+        navigate(q ? `/events?q=${encodeURIComponent(q)}` : '/events')
         onDone?.()
       }}
     />

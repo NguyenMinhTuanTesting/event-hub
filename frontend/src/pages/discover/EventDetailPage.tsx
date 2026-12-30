@@ -40,7 +40,7 @@ function EventView({ event }: { event: EventDetail }) {
   return (
     <>
       <p style={{ marginTop: 0 }}>
-        <Link to="/su-kien">Sự kiện</Link> <span className="muted">/ {event.title}</span>
+        <Link to="/events">Sự kiện</Link> <span className="muted">/ {event.title}</span>
       </p>
       <div className="event-detail">
         <div>
@@ -155,7 +155,7 @@ function RegisterButton({ event }: { event: EventDetail }) {
       message.success(text ?? 'Đăng ký thành công')
       queryClient.invalidateQueries({ queryKey: ['event', event.id] })
       queryClient.invalidateQueries({ queryKey: ['my-registrations'] })
-      navigate(`/ve-cua-toi/${data.code}`)
+      navigate(`/my-tickets/${data.code}`)
     },
     onError: (e) => {
       showApiError(e)
@@ -170,7 +170,7 @@ function RegisterButton({ event }: { event: EventDetail }) {
       return null
     case 'login':
       return (
-        <Link to={`/dang-nhap?redirect=${encodeURIComponent(`/su-kien/${event.id}`)}`}>
+        <Link to={`/login?redirect=${encodeURIComponent(`/events/${event.id}`)}`}>
           <Button type="primary" size="large" block>
             {action.label}
           </Button>
@@ -178,7 +178,7 @@ function RegisterButton({ event }: { event: EventDetail }) {
       )
     case 'ticket':
       return (
-        <Link to={`/ve-cua-toi/${action.code}`}>
+        <Link to={`/my-tickets/${action.code}`}>
           <Button type="primary" size="large" block>
             {action.label}
           </Button>

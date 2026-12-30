@@ -13,7 +13,8 @@ Mục tiêu: đối chiếu code với BRD/SRS, sửa chỗ sai hoặc thiếu, 
 
    Sau đó, sự kiện đang ẩn đã quá giờ sẽ tự kết thúc, vé chưa check-in thành Vắng mặt và khách có thể bị trừ điểm uy tín. Script thứ hai có sẵn câu `SELECT` để xem trước.
 3. **API có thay đổi không tương thích:** mã thông báo theo SRS §13, định dạng lỗi nhập liệu, `PUT /me/password` trả token mới. Xem bảng trong [HANDOVER_REPORT](../audit/HANDOVER_REPORT.md#thay-đổi-api).
-4. **Nhánh `deploy` xung đột ở 3 file:** `.env.example`, `LocalStorageService.java`, `AdminEventFormPage.tsx`. PR này chưa gộp phần Backblaze B2 của nhánh đó.
+4. **Đường dẫn trang đổi sang tiếng Anh** (`/thu-ngan` thành `/cashier`, `/quan-tri` thành `/admin`…), khác SRS mục 10. Đường dẫn cũ, kể cả link trong email đã gửi, sẽ báo không tìm thấy trang. Danh sách mới ở [README](../README.md#đường-dẫn-các-trang).
+5. **Nhánh `deploy` xung đột ở 4 file:** `.env.example`, `README.md`, `LocalStorageService.java`, `AdminEventFormPage.tsx`. PR này chưa gộp phần Backblaze B2 của nhánh đó.
 
 ## Đã sửa gì
 
@@ -28,17 +29,20 @@ Mục tiêu: đối chiếu code với BRD/SRS, sửa chỗ sai hoặc thiếu, 
 | Form sự kiện | Lỗi ở tab đang đóng không được báo | Một trang, báo lỗi ngay tại ô |
 | Giao diện | Đăng nhập xong mất trang đang xem, mất mạng thì màn hình treo, một số nhãn khó đọc | Đã sửa |
 
-## Hai quy tắc nghiệp vụ mới, cần BA cập nhật tài liệu
+## Quyết định mới, cần BA cập nhật tài liệu
 
 - **Admin hủy sự kiện khi khách đã check-in:** vé có phí được hoàn đủ, vé miễn phí chuyển sang Đã hủy, cả hai nhận email.
 - **Sự kiện bị ẩn:** vẫn tự kết thúc đúng giờ nhưng không hiện công khai.
+- **Đường dẫn trang dùng tiếng Anh:** cần sửa SRS mục 10 và dòng "đường dẫn tiếng Việt không dấu" trong AGENTS.md.
 
 Các câu hỏi chưa chốt (Q-03 đến Q-11) nằm trong [HANDOVER_REPORT](../audit/HANDOVER_REPORT.md#cần-ba-xác-nhận).
 
 ## Thêm mới
 
 - Kiểm thử tự động: backend 16 unit và 58 integration, frontend 35 unit, 15 kịch bản trên trình duyệt.
-- `scripts/demo-tunnel.ps1` và mục "Deploy bản demo miễn phí" trong [README](../README.md).
+- [README](../README.md) viết lại thành hướng dẫn cài đặt, sử dụng và deploy từ đầu.
+- `scripts/demo-tunnel.ps1`: đưa bản demo lên web bằng một lệnh, dùng được tên miền riêng (`-Hostname`).
+- Maven Wrapper (`backend/mvnw`): không cần cài Maven.
 - `docs/sql/demo.sql`: dữ liệu demo có ngày tính theo lúc chạy.
 - `audit/`: báo cáo kiểm tra, truy vết 61 yêu cầu (56 đạt, 4 đạt một phần, 1 bị chặn), kết quả kiểm thử, bàn giao.
 

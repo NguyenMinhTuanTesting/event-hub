@@ -38,7 +38,7 @@ export function AdminEventListPage() {
       <PageHeader
         title="Quản lý sự kiện"
         extra={
-          <Link to="/quan-tri/su-kien/new">
+          <Link to="/admin/events/new">
             <Button type="primary">Tạo sự kiện</Button>
           </Link>
         }
@@ -79,7 +79,7 @@ export function AdminEventListPage() {
                 onCell: () => ({ style: { overflowWrap: 'anywhere' } }),
                 render: (title: string, row) => (
                   <>
-                    <Link to={`/quan-tri/su-kien/${row.id}`}>{title}</Link>
+                    <Link to={`/admin/events/${row.id}`}>{title}</Link>
                     <div className="muted">{row.categoryName}</div>
                   </>
                 ),
@@ -130,7 +130,7 @@ function RowActions({ event, onCancel }: { event: EventListItem; onCancel: () =>
     mutationFn: () => adminApi.events.clone(event.id),
     onSuccess: (copy) => {
       done('Đã nhân bản, mời nhập thời gian cho sự kiện mới')
-      navigate(`/quan-tri/su-kien/${copy.id}`)
+      navigate(`/admin/events/${copy.id}`)
     },
     onError: showApiError,
   })
@@ -138,7 +138,7 @@ function RowActions({ event, onCancel }: { event: EventListItem; onCancel: () =>
   const { status } = event
   return (
     <Space wrap size={[8, 4]}>
-      <Link to={`/quan-tri/su-kien/${event.id}/dang-ky`}>
+      <Link to={`/admin/events/${event.id}/registrations`}>
         <Button size="small">Người đăng ký</Button>
       </Link>
       {status === 'DRAFT' || status === 'HIDDEN' ? (

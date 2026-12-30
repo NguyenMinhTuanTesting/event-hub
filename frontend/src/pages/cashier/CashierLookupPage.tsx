@@ -138,19 +138,19 @@ export function CashierLookupPage() {
                 render: (_, row) => {
                   if (row.status === 'PENDING_PAYMENT') {
                     return (
-                      <Link to={`/thu-ngan/thu/${row.code}`}>
+                      <Link to={`/cashier/payments/${row.code}`}>
                         <Button size="small">Thu tiền</Button>
                       </Link>
                     )
                   }
                   if (row.status === 'REFUND_PENDING') {
                     return (
-                      <Link to={`/thu-ngan/hoan-tien/${row.code}`}>
+                      <Link to={`/cashier/refunds/${row.code}`}>
                         <Button size="small">Hoàn tiền</Button>
                       </Link>
                     )
                   }
-                  return row.receiptCode ? <Link to={`/so-thu-chi/${row.receiptCode}`}>Xem phiếu thu</Link> : null
+                  return row.receiptCode ? <Link to={`/ledger/${row.receiptCode}`}>Xem phiếu thu</Link> : null
                 },
               },
             ]}

@@ -20,7 +20,7 @@ export function FeedbackPage() {
       message.success('Cảm ơn bạn đã đánh giá')
       queryClient.invalidateQueries({ queryKey: ['my-registration', code] })
       queryClient.invalidateQueries({ queryKey: ['my-registrations'] })
-      navigate(`/ve-cua-toi/${code}`, { replace: true })
+      navigate(`/my-tickets/${code}`, { replace: true })
     },
     onError: (e) => showFormError(form, e),
   })
@@ -65,7 +65,7 @@ export function FeedbackPage() {
                 description={
                   <>
                     Đánh giá mở cho vé đã check-in, trong 7 ngày sau khi sự kiện kết thúc.{' '}
-                    <Link to={`/ve-cua-toi/${ticket.code}`}>Xem vé</Link>
+                    <Link to={`/my-tickets/${ticket.code}`}>Xem vé</Link>
                   </>
                 }
               />

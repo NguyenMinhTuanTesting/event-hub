@@ -25,8 +25,8 @@ http.interceptors.response.use(
     if (status === 401 && !isAuthCall) {
       clearAuth()
       const { pathname, search } = window.location
-      if (pathname !== '/dang-nhap') {
-        window.location.assign(`/dang-nhap?redirect=${encodeURIComponent(pathname + search)}`)
+      if (pathname !== '/login') {
+        window.location.assign(`/login?redirect=${encodeURIComponent(pathname + search)}`)
       }
     }
     const body = await readErrorBody(error.response?.data)

@@ -40,10 +40,10 @@ export default function App() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<HomePage />} />
-          <Route path="su-kien" element={<EventListPage />} />
-          <Route path="su-kien/:id" element={<EventDetailPage />} />
+          <Route path="events" element={<EventListPage />} />
+          <Route path="events/:id" element={<EventDetailPage />} />
           <Route
-            path="dang-nhap"
+            path="login"
             element={
               <GuestOnly>
                 <LoginPage />
@@ -51,7 +51,7 @@ export default function App() {
             }
           />
           <Route
-            path="dang-ky"
+            path="register"
             element={
               <GuestOnly>
                 <RegisterPage />
@@ -59,7 +59,7 @@ export default function App() {
             }
           />
           <Route
-            path="quen-mat-khau"
+            path="forgot-password"
             element={
               <GuestOnly>
                 <ForgotPasswordPage />
@@ -67,7 +67,7 @@ export default function App() {
             }
           />
           <Route
-            path="dat-lai-mat-khau/:token"
+            path="reset-password/:token"
             element={
               <GuestOnly>
                 <ResetPasswordPage />
@@ -86,10 +86,10 @@ export default function App() {
             </RequireAuth>
           }
         >
-          <Route path="ho-so" element={<ProfilePage />} />
+          <Route path="profile" element={<ProfilePage />} />
 
           <Route
-            path="ve-cua-toi"
+            path="my-tickets"
             element={
               <RequireRole roles={['ATTENDEE']}>
                 <MyTicketsPage />
@@ -97,7 +97,7 @@ export default function App() {
             }
           />
           <Route
-            path="ve-cua-toi/:code"
+            path="my-tickets/:code"
             element={
               <RequireRole roles={['ATTENDEE']}>
                 <TicketDetailPage />
@@ -105,7 +105,7 @@ export default function App() {
             }
           />
           <Route
-            path="ve-cua-toi/:code/danh-gia"
+            path="my-tickets/:code/feedback"
             element={
               <RequireRole roles={['ATTENDEE']}>
                 <FeedbackPage />
@@ -114,7 +114,7 @@ export default function App() {
           />
 
           <Route
-            path="thu-ngan"
+            path="cashier"
             element={
               <RequireRole roles={['CASHIER']}>
                 <CashierLookupPage />
@@ -122,7 +122,7 @@ export default function App() {
             }
           />
           <Route
-            path="thu-ngan/thu/:code"
+            path="cashier/payments/:code"
             element={
               <RequireRole roles={['CASHIER']}>
                 <ConfirmPaymentPage />
@@ -130,7 +130,7 @@ export default function App() {
             }
           />
           <Route
-            path="thu-ngan/hoan-tien"
+            path="cashier/refunds"
             element={
               <RequireRole roles={['CASHIER']}>
                 <RefundListPage />
@@ -138,7 +138,7 @@ export default function App() {
             }
           />
           <Route
-            path="thu-ngan/hoan-tien/:code"
+            path="cashier/refunds/:code"
             element={
               <RequireRole roles={['CASHIER']}>
                 <ConfirmRefundPage />
@@ -147,7 +147,7 @@ export default function App() {
           />
 
           <Route
-            path="so-thu-chi"
+            path="ledger"
             element={
               <RequireRole roles={['CASHIER', 'ADMIN']}>
                 <LedgerPage />
@@ -155,7 +155,7 @@ export default function App() {
             }
           />
           <Route
-            path="so-thu-chi/:voucherCode"
+            path="ledger/:voucherCode"
             element={
               <RequireRole roles={['CASHIER', 'ADMIN']}>
                 <VoucherDetailPage />
@@ -181,7 +181,7 @@ export default function App() {
           />
 
           <Route
-            path="quan-tri"
+            path="admin"
             element={
               <RequireRole roles={['ADMIN']}>
                 <AdminDashboardPage />
@@ -189,7 +189,7 @@ export default function App() {
             }
           />
           <Route
-            path="quan-tri/su-kien"
+            path="admin/events"
             element={
               <RequireRole roles={['ADMIN']}>
                 <AdminEventListPage />
@@ -197,7 +197,7 @@ export default function App() {
             }
           />
           <Route
-            path="quan-tri/su-kien/:id"
+            path="admin/events/:id"
             element={
               <RequireRole roles={['ADMIN']}>
                 <AdminEventFormPage />
@@ -205,7 +205,7 @@ export default function App() {
             }
           />
           <Route
-            path="quan-tri/su-kien/:id/dang-ky"
+            path="admin/events/:id/registrations"
             element={
               <RequireRole roles={['ADMIN']}>
                 <AdminEventRegistrationsPage />
@@ -213,7 +213,7 @@ export default function App() {
             }
           />
           <Route
-            path="quan-tri/danh-muc"
+            path="admin/categories"
             element={
               <RequireRole roles={['ADMIN']}>
                 <AdminCategoriesPage />
@@ -221,7 +221,7 @@ export default function App() {
             }
           />
           <Route
-            path="quan-tri/nguoi-dung"
+            path="admin/users"
             element={
               <RequireRole roles={['ADMIN']}>
                 <AdminUsersPage />

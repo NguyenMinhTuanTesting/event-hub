@@ -48,13 +48,13 @@ function EventTabs({ event }: { event: EventDetail }) {
   return (
     <>
       <p style={{ marginTop: 0 }}>
-        <Link to="/quan-tri/su-kien">Quản lý sự kiện</Link> <span className="muted">/ {event.title}</span>
+        <Link to="/admin/events">Quản lý sự kiện</Link> <span className="muted">/ {event.title}</span>
       </p>
       <PageHeader title={event.title} extra={<EventStatusTag status={event.status} />} />
       <Tabs
         activeKey={tab}
         onChange={(key) => {
-          if (key === 'info') navigate(`/quan-tri/su-kien/${event.id}`)
+          if (key === 'info') navigate(`/admin/events/${event.id}`)
           else filters.setFilter({ tab: key === 'report' ? 'report' : undefined })
         }}
         items={[
@@ -172,7 +172,7 @@ function Registrations({ eventId }: { eventId: number }) {
                 dataIndex: 'receiptCode',
                 render: (v?: string | null) =>
                   v ? (
-                    <Link className="mono" to={`/so-thu-chi/${v}`}>
+                    <Link className="mono" to={`/ledger/${v}`}>
                       {v}
                     </Link>
                   ) : (

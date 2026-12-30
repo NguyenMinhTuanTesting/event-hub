@@ -14,7 +14,7 @@ export function UserMenu() {
       trigger={['click']}
       menu={{
         items: [
-          { key: 'profile', icon: <ProfileOutlined />, label: 'Hồ sơ', onClick: () => navigate('/ho-so') },
+          { key: 'profile', icon: <ProfileOutlined />, label: 'Hồ sơ', onClick: () => navigate('/profile') },
           {
             key: 'logout',
             icon: <LogoutOutlined />,

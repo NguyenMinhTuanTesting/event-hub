@@ -49,6 +49,7 @@ Hành vi hiện tại được giữ theo cách đọc sát tài liệu nhất. 
 | --- | --- | --- |
 | 29/12/2026 | Q-01: Admin hủy sự kiện thì vé có phí đã check-in được hoàn đủ, vé miễn phí đã check-in chuyển Đã hủy; cả hai nhận EM-08 | Người yêu cầu audit. BA cần cập nhật BR-13 (nêu rõ lượt CheckedIn có phí) và BRD §8: thêm CheckedIn → RefundPending, CheckedIn → Cancelled |
 | 29/12/2026 | Q-02: sự kiện ẩn tự kết thúc đúng giờ, vé chưa check-in thành Vắng mặt, sự kiện vẫn không hiện công khai | Người yêu cầu audit giao chọn phương án; đã làm theo đề xuất. BA cần thêm Hidden → Completed vào BRD §8 |
+| 30/12/2026 | Đường dẫn các trang đổi sang tiếng Anh, không giữ chuyển hướng từ đường dẫn cũ | Người yêu cầu audit. BA cần cập nhật SRS mục 10 và AGENTS.md |
 
 ## Việc tiếp theo
 

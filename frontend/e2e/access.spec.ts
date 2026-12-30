@@ -5,29 +5,29 @@ test('khách xem sự kiện, lọc và được đưa về đúng trang sau khi
   await page.goto('/')
   await expect(page.getByRole('heading', { name: 'Sự kiện sắp diễn ra' })).toBeVisible()
 
-  await page.goto('/su-kien?q=khong-co-su-kien-nay')
+  await page.goto('/events?q=khong-co-su-kien-nay')
   await expect(page.getByText('Không tìm thấy sự kiện nào phù hợp')).toBeVisible()
   await page.getByRole('button', { name: 'Xóa bộ lọc' }).last().click()
   await page.locator('.event-card').first().click()
   await page.getByRole('button', { name: 'Đăng nhập để đăng ký' }).click()
-  await expect(page).toHaveURL(/dang-nhap\?redirect=/)
+  await expect(page).toHaveURL(/login\?redirect=/)
   await page.getByLabel('Email').fill(accounts.attendee.email)
   await page.getByLabel('Mật khẩu', { exact: true }).fill(accounts.attendee.password)
   await page.locator('form').getByRole('button', { name: 'Đăng nhập' }).click()
-  await expect(page).toHaveURL(/\/su-kien\/\d+$/)
+  await expect(page).toHaveURL(/\/events\/\d+$/)
 })
 
 test('sai mật khẩu ở lại trang đăng nhập và báo lỗi chung', async ({ page }) => {
-  await page.goto('/dang-nhap?redirect=https://example.test')
+  await page.goto('/login?redirect=https://example.test')
   await page.getByLabel('Email').fill(accounts.admin.email)
   await page.getByLabel('Mật khẩu', { exact: true }).fill('SaiMatKhau1')
   await page.locator('form').getByRole('button', { name: 'Đăng nhập' }).click()
   await expect(page.getByText('Email hoặc mật khẩu không đúng')).toBeVisible()
-  await expect(page).toHaveURL(/dang-nhap/)
+  await expect(page).toHaveURL(/login/)
 
   await page.getByLabel('Mật khẩu', { exact: true }).fill(accounts.admin.password)
   await page.locator('form').getByRole('button', { name: 'Đăng nhập' }).click()
-  await expect(page).toHaveURL('/quan-tri')
+  await expect(page).toHaveURL('/admin')
 })
 
 test('đăng xuất từ trang cần đăng nhập về trang chủ', async ({ page }) => {
@@ -50,14 +50,14 @@ test('mất mạng khi check-in thì báo lỗi ngay, không treo', async ({ bro
 })
 
 test('URL có ngày hoặc trang sai không làm hỏng trang', async ({ page }) => {
-  await page.goto('/su-kien?from=abc&page=99')
+  await page.goto('/events?from=abc&page=99')
   await expect(page.locator('.event-card').first()).toBeVisible()
   await expect(page).not.toHaveURL(/page=99/)
 })
 
 test('email trùng báo ngay dưới ô, giữ dữ liệu trừ mật khẩu', async ({ browser, page }) => {
   const { user } = await registerAttendee(browser, 6)
-  await page.goto('/dang-ky')
+  await page.goto('/register')
   await fillRegistration(page, user, 6)
   await expect(page.locator('.ant-form-item', { hasText: 'Email' })).toContainText('Email này đã được đăng ký')
   await expect(page.getByLabel('Họ tên')).toHaveValue(user.name)
@@ -66,13 +66,13 @@ test('email trùng báo ngay dưới ô, giữ dữ liệu trừ mật khẩu', 
 
 test('đổi mật khẩu không làm mất phiên, mật khẩu cũ hết dùng được', async ({ browser }) => {
   const { page, user } = await registerAttendee(browser, 7)
-  await page.goto('/ho-so')
+  await page.goto('/profile')
   await page.getByLabel('Mật khẩu hiện tại').fill(user.password)
   await page.getByLabel('Mật khẩu mới', { exact: true }).fill('MatKhauMoi456')
   await page.getByLabel('Nhập lại mật khẩu mới').fill('MatKhauMoi456')
   await page.getByRole('button', { name: 'Đổi mật khẩu' }).click()
   await expect(page.getByText('Đã đổi mật khẩu')).toBeVisible()
-  await page.goto('/ve-cua-toi')
+  await page.goto('/my-tickets')
   await expect(page.getByText('Bạn chưa có vé nào đang hiệu lực')).toBeVisible()
 
   const other = await (await browser.newContext()).newPage()
@@ -81,13 +81,13 @@ test('đổi mật khẩu không làm mất phiên, mật khẩu cũ hết dùng
 
 test('người tham gia gõ thẳng URL khu quản trị nhận trang 403', async ({ browser }) => {
   const { page } = await registerAttendee(browser, 8)
-  for (const path of ['/quan-tri', '/quan-tri/nguoi-dung', '/thu-ngan', '/so-thu-chi', '/check-in']) {
+  for (const path of ['/admin', '/admin/users', '/cashier', '/ledger', '/check-in']) {
     await page.goto(path)
     await expect(page.getByText('Bạn không có quyền truy cập trang này')).toBeVisible()
   }
 })
 
-const publicPaths = ['/', '/su-kien', '/su-kien/1', '/dang-nhap', '/dang-ky', '/quen-mat-khau']
+const publicPaths = ['/', '/events', '/events/1', '/login', '/register', '/forgot-password']
 
 test('trang công khai không tràn ngang ở 390px', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
@@ -100,14 +100,14 @@ test('trang công khai không tràn ngang ở 390px', async ({ page }) => {
 })
 
 const adminPaths = [
-  '/quan-tri',
-  '/quan-tri/su-kien',
-  '/quan-tri/su-kien/new',
-  '/quan-tri/su-kien/1',
-  '/quan-tri/su-kien/1/dang-ky',
-  '/quan-tri/danh-muc',
-  '/quan-tri/nguoi-dung',
-  '/so-thu-chi',
+  '/admin',
+  '/admin/events',
+  '/admin/events/new',
+  '/admin/events/1',
+  '/admin/events/1/registrations',
+  '/admin/categories',
+  '/admin/users',
+  '/ledger',
   '/check-in',
   '/check-in/1',
 ]

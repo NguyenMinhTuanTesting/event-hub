@@ -67,9 +67,9 @@ function NotPayable({ registration }: { registration: CashierRegistration }) {
       }
       description={
         registration.receiptCode ? (
-          <Link to={`/so-thu-chi/${registration.receiptCode}`}>Xem phiếu thu {registration.receiptCode}</Link>
+          <Link to={`/ledger/${registration.receiptCode}`}>Xem phiếu thu {registration.receiptCode}</Link>
         ) : (
-          <Link to="/thu-ngan">Về danh sách tra cứu</Link>
+          <Link to="/cashier">Về danh sách tra cứu</Link>
         )
       }
     />
@@ -88,7 +88,7 @@ function PaymentForm({ registration }: { registration: CashierRegistration }) {
       message.success(text ?? `Đã lập phiếu thu ${data.receipt.code}`)
       queryClient.invalidateQueries({ queryKey: ['cashier-registrations'] })
       queryClient.removeQueries({ queryKey: ['cashier-registration', code] })
-      navigate(`/so-thu-chi/${data.receipt.code}`, { replace: true })
+      navigate(`/ledger/${data.receipt.code}`, { replace: true })
     },
     onError: (e) => {
       showFormError(form, e)

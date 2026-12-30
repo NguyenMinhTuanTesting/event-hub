@@ -44,7 +44,7 @@ export function MyTicketsPage() {
               <EmptyState
                 description="Bạn chưa có vé nào đang hiệu lực"
                 actionLabel="Xem sự kiện"
-                onAction={() => navigate('/su-kien')}
+                onAction={() => navigate('/events')}
               />
             )
           ) : (
@@ -60,7 +60,7 @@ export function MyTicketsPage() {
                   dataIndex: 'eventTitle',
                   render: (title: string, row) => (
                     <>
-                      <Link to={`/ve-cua-toi/${row.code}`}>{title}</Link>
+                      <Link to={`/my-tickets/${row.code}`}>{title}</Link>
                       <div className="mono muted">{row.code}</div>
                     </>
                   ),
@@ -80,7 +80,7 @@ export function MyTicketsPage() {
                 {
                   title: 'Hành động',
                   render: (_, row) => (
-                    <Link to={row.canFeedback ? `/ve-cua-toi/${row.code}/danh-gia` : `/ve-cua-toi/${row.code}`}>
+                    <Link to={row.canFeedback ? `/my-tickets/${row.code}/feedback` : `/my-tickets/${row.code}`}>
                       <Button size="small">{actionLabel(row)}</Button>
                     </Link>
                   ),

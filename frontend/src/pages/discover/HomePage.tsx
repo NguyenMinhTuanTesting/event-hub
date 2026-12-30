@@ -24,12 +24,12 @@ export function HomePage() {
           <>
             <EventSection
               title="Sự kiện sắp diễn ra"
-              moreTo="/su-kien"
+              moreTo="/events"
               events={home.upcoming}
               empty="Chưa có sự kiện nào đang mở đăng ký. Mời bạn quay lại sau."
             />
             {home.fewSeats.length > 0 ? (
-              <EventSection title="Sắp hết chỗ" moreTo="/su-kien?hasSeats=1" events={home.fewSeats} />
+              <EventSection title="Sắp hết chỗ" moreTo="/events?hasSeats=1" events={home.fewSeats} />
             ) : null}
           </>
         )}

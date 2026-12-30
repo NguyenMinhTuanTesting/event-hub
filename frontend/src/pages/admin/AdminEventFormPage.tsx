@@ -151,7 +151,7 @@ function EventForm({ event }: { event?: EventDetail }) {
       queryClient.invalidateQueries({ queryKey: ['admin-event', saved.id] })
       queryClient.invalidateQueries({ queryKey: ['event', saved.id] })
       if (event) form.setFieldsValue(toFormValues(saved))
-      else navigate(`/quan-tri/su-kien/${saved.id}`, { replace: true })
+      else navigate(`/admin/events/${saved.id}`, { replace: true })
     },
     onError: (e) => showFormError(form, e),
   })
@@ -184,7 +184,7 @@ function EventForm({ event }: { event?: EventDetail }) {
           <Space wrap>
             {event ? <EventStatusTag status={event.status} /> : null}
             {event ? (
-              <Link to={`/quan-tri/su-kien/${event.id}/dang-ky`}>
+              <Link to={`/admin/events/${event.id}/registrations`}>
                 <Button>Người đăng ký</Button>
               </Link>
             ) : null}
@@ -430,7 +430,7 @@ function EventForm({ event }: { event?: EventDetail }) {
                 Lưu và đăng
               </Button>
             ) : null}
-            <Link to="/quan-tri/su-kien">
+            <Link to="/admin/events">
               <Button size="large" type="text">
                 Về danh sách
               </Button>

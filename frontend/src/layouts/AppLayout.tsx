@@ -24,25 +24,25 @@ function menuForRole(role: UserRole) {
   switch (role) {
     case 'CASHIER':
       return [
-        { key: '/thu-ngan', icon: <WalletOutlined />, label: <Link to="/thu-ngan">Tra cứu và thu tiền</Link> },
-        { key: '/thu-ngan/hoan-tien', icon: <RollbackOutlined />, label: <Link to="/thu-ngan/hoan-tien">Hoàn tiền</Link> },
-        { key: '/so-thu-chi', icon: <ProfileOutlined />, label: <Link to="/so-thu-chi">Sổ thu chi</Link> },
-        { key: '/ho-so', icon: <UserOutlined />, label: <Link to="/ho-so">Hồ sơ</Link> },
+        { key: '/cashier', icon: <WalletOutlined />, label: <Link to="/cashier">Tra cứu và thu tiền</Link> },
+        { key: '/cashier/refunds', icon: <RollbackOutlined />, label: <Link to="/cashier/refunds">Hoàn tiền</Link> },
+        { key: '/ledger', icon: <ProfileOutlined />, label: <Link to="/ledger">Sổ thu chi</Link> },
+        { key: '/profile', icon: <UserOutlined />, label: <Link to="/profile">Hồ sơ</Link> },
       ]
     case 'CHECKIN':
       return [
         { key: '/check-in', icon: <CheckCircleOutlined />, label: <Link to="/check-in">Check-in</Link> },
-        { key: '/ho-so', icon: <UserOutlined />, label: <Link to="/ho-so">Hồ sơ</Link> },
+        { key: '/profile', icon: <UserOutlined />, label: <Link to="/profile">Hồ sơ</Link> },
       ]
     case 'ADMIN':
       return [
-        { key: '/quan-tri', icon: <DashboardOutlined />, label: <Link to="/quan-tri">Tổng quan</Link> },
-        { key: '/quan-tri/su-kien', icon: <CalendarOutlined />, label: <Link to="/quan-tri/su-kien">Sự kiện</Link> },
-        { key: '/quan-tri/danh-muc', icon: <TagsOutlined />, label: <Link to="/quan-tri/danh-muc">Danh mục</Link> },
-        { key: '/quan-tri/nguoi-dung', icon: <TeamOutlined />, label: <Link to="/quan-tri/nguoi-dung">Người dùng</Link> },
-        { key: '/so-thu-chi', icon: <ProfileOutlined />, label: <Link to="/so-thu-chi">Sổ thu chi</Link> },
+        { key: '/admin', icon: <DashboardOutlined />, label: <Link to="/admin">Tổng quan</Link> },
+        { key: '/admin/events', icon: <CalendarOutlined />, label: <Link to="/admin/events">Sự kiện</Link> },
+        { key: '/admin/categories', icon: <TagsOutlined />, label: <Link to="/admin/categories">Danh mục</Link> },
+        { key: '/admin/users', icon: <TeamOutlined />, label: <Link to="/admin/users">Người dùng</Link> },
+        { key: '/ledger', icon: <ProfileOutlined />, label: <Link to="/ledger">Sổ thu chi</Link> },
         { key: '/check-in', icon: <CheckCircleOutlined />, label: <Link to="/check-in">Check-in</Link> },
-        { key: '/ho-so', icon: <UserOutlined />, label: <Link to="/ho-so">Hồ sơ</Link> },
+        { key: '/profile', icon: <UserOutlined />, label: <Link to="/profile">Hồ sơ</Link> },
       ]
     default:
       return []
