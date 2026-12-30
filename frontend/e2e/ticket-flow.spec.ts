@@ -74,6 +74,8 @@ test('hủy vé đã thu tiền: nhả chỗ cho danh sách chờ, hoàn tiền 
   await expect(second.page.getByText(/Thanh toán trước/).first()).toBeVisible()
 
   await cashier.goto('/thu-ngan/hoan-tien')
+  await cashier.getByPlaceholder('Mã đăng ký, tên, email, số điện thoại').fill(code)
+  await cashier.getByPlaceholder('Mã đăng ký, tên, email, số điện thoại').press('Enter')
   await cashier.getByRole('row', { name: new RegExp(code) }).getByRole('button', { name: 'Xử lý' }).click()
   await expect(cashier.getByText('Trùng lịch học')).toBeVisible()
   await cashier.getByLabel('Tiền phạt').fill('120000')

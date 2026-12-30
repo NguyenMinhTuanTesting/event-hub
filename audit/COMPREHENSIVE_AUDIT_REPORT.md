@@ -37,7 +37,7 @@ Chi tiết: [REQUIREMENT_TRACEABILITY_MATRIX.md](REQUIREMENT_TRACEABILITY_MATRIX
 | Đồng thời | Bán vượt chỗ | Có test cho đăng ký, thu tiền, check-in, mã phiếu |
 | Bảo mật | Khóa JWT trong mã nguồn; token của tài khoản khóa vẫn dùng được | Đã sửa; chưa giới hạn đăng nhập sai |
 | Dữ liệu | Seed ghi giờ Việt Nam vào cột hiểu là UTC | Seed đã sửa; dữ liệu cũ không tự sửa |
-| Kiểm thử | 6 unit test | 122 test tự động |
+| Kiểm thử | 6 unit test | 124 test tự động |
 
 ## Rủi ro còn lại
 

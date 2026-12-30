@@ -34,7 +34,7 @@ async function recordQr(ticketPage: Page, file: string) {
 test('quét mã QR trên vé bằng camera, không gõ mã', async ({ browser, baseURL, channel }, testInfo) => {
   const admin = await session(browser, 'admin')
   const eventId = await publishEvent(admin, { title: `Quét camera ${runId}` })
-  const { page, user } = await registerAttendee(browser, 5)
+  const { page, user } = await registerAttendee(browser, 9)
   await registerFor(page, eventId)
   const video = testInfo.outputPath('qr.y4m')
   await recordQr(page, video)

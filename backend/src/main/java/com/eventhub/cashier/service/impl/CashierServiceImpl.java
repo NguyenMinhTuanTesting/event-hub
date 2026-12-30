@@ -26,6 +26,7 @@ import com.eventhub.user.entity.User;
 import com.eventhub.user.repo.UserRepository;
 import com.eventhub.common.msg.MsgCode;
 import com.eventhub.event.entity.EventStatus;
+import com.eventhub.event.repo.EventRepository;
 import com.eventhub.registration.entity.Registration;
 import com.eventhub.registration.entity.RegistrationStatus;
 import com.eventhub.registration.repo.RegistrationRepository;
@@ -60,6 +61,7 @@ public class CashierServiceImpl implements CashierService {
     private final VoucherCodeGenerator voucherCodeGenerator;
     private final RegistrationStateMachine stateMachine;
     private final UserRepository userRepository;
+    private final EventRepository eventRepository;
     private final AuditService auditService;
     private final NotificationService notificationService;
     private final Clock appClock;
@@ -188,6 +190,7 @@ public class CashierServiceImpl implements CashierService {
     }
 
     private Registration lock(String registrationCode) {
+        registrationRepository.findEventIdByCode(registrationCode).ifPresent(eventRepository::findByIdForShare);
         return registrationRepository.findByCodeForUpdate(registrationCode)
                 .orElseThrow(() -> new NotFoundException(MsgCode.REGISTRATION_NOT_FOUND));
     }

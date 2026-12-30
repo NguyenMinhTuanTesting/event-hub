@@ -70,3 +70,12 @@ Do hai lượt review riêng trên bản đã sửa. Một số là lỗi có s�
 | B-40 | Medium | Admin hủy sự kiện thì vé miễn phí đã check-in giữ nguyên trạng thái, khách không nhận email | Vé chuyển sang Đã hủy, gửi EM-08, tính vào bảng tóm tắt trước khi hủy | IT `cancelEventCancelsAndEmailsFreeTicketsAlreadyCheckedIn` |
 | B-41 | Medium | Sự kiện bị ẩn không bao giờ kết thúc, khách vắng không bị ghi nhận, dashboard bỏ sót | Hết giờ thì chuyển thẳng sang Đã kết thúc, ghi Vắng mặt; cột `unlisted` giữ sự kiện khỏi danh sách và trang công khai | IT `hiddenEventCompletesWithoutBecomingPublic`, `publicEventStaysListedAfterCompletion` |
 | B-42 | Low | Hộp thông báo loại thông tin (quên mật khẩu, danh sách chờ, vé đã hủy) nền xám đậm, chữ khó đọc | Khai báo màu nền và viền trong theme | Ảnh chụp trước và sau khi sửa |
+
+## Kiểm thử lại từ bản clone sạch, ngày 30/12/2026
+
+| Mã | Mức | Lỗi | Sửa | Kiểm chứng |
+| --- | --- | --- | --- | --- |
+| B-43 | High | Admin hủy hoặc sửa sự kiện đúng lúc đang quét vé hay thu tiền thì gần như luôn báo lỗi 409 (4 thao tác cùng lúc: hủy hỏng 11/12 lần khi quét, 12/12 lần khi thu; sửa hỏng 6/6). Nguyên nhân: quét vé và thu tiền khóa vé trước, sự kiện sau; Admin khóa ngược lại nên MySQL báo deadlock. Không ghi sai dữ liệu | Quét vé và thu tiền khóa chia sẻ sự kiện trước rồi mới khóa vé | IT `adminCanEditAndCancelEventWhileTicketsAreBeingScanned`, `adminCanCancelEventWhilePaymentsAreBeingConfirmed` (hỏng trên code cũ, đạt trên code mới); đo lại không còn deadlock |
+| B-44 | Medium | Màn hình hẹp (dưới 992px): nút mở menu che chữ đầu của tiêu đề mọi trang nội bộ | Đưa nút vào thanh đầu trang | Đo 6 trang ở 5 bề rộng; thêm kiểm tra vào `e2e/access.spec.ts` |
+| B-45 | Low | Tên sự kiện dài viết liền làm trang tràn ngang trên điện thoại, cột "Sự kiện" của Admin đẩy các cột khác ra ngoài | Cho xuống dòng ở tiêu đề, đường dẫn, thẻ và bảng | Tên 200 ký tự, 18 trang ở 390px |
+| B-46 | Low | Nhãn trạng thái ở trang chọn sự kiện check-in bị kéo giãn hết chiều ngang; tiền phạt dính liền lý do | Sửa CSS và cách bọc nội dung | Nhãn: đo ở 390px. Tiền phạt: E2E kiểm nội dung "30.000đ (Hủy sát giờ)" |

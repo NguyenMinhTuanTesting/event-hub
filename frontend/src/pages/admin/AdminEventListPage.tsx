@@ -75,6 +75,8 @@ export function AdminEventListPage() {
               {
                 title: 'Sự kiện',
                 dataIndex: 'title',
+                minWidth: 200,
+                onCell: () => ({ style: { overflowWrap: 'anywhere' } }),
                 render: (title: string, row) => (
                   <>
                     <Link to={`/quan-tri/su-kien/${row.id}`}>{title}</Link>

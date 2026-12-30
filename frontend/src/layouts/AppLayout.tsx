@@ -69,7 +69,8 @@ function StaffLayout({ role }: { role: UserRole }) {
 
   return (
     <Layout style={{ minHeight: '100vh' }}>
-      <Sider breakpoint="lg" collapsedWidth={0} width={220}>
+      {/* Nút mở menu nằm trong thanh đầu trang (cao 64px) để không che tiêu đề ở màn hình hẹp. */}
+      <Sider breakpoint="lg" collapsedWidth={0} width={220} zeroWidthTriggerStyle={{ top: 12 }}>
         <Link to="/" className="brand" style={{ display: 'block', padding: '18px 24px', color: '#fff' }}>
           EventHub
         </Link>

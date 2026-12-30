@@ -180,4 +180,28 @@ class CashierIT extends IntegrationTestBase {
         assertThat(adjusted.path("amount").asLong()).isEqualTo(100_000);
         assertThat(count("SELECT COUNT(*) FROM audit_logs WHERE action='ADJUST_VOUCHER'")).isEqualTo(1);
     }
+
+    @Test
+    void adminCanCancelEventWhilePaymentsAreBeingConfirmed() throws Exception {
+        for (int round = 0; round < 3; round++) {
+            Event event = event(100_000, 4);
+            List<String> codes = new ArrayList<>();
+            for (int i = 0; i < 4; i++) {
+                codes.add(register(attendee(), event));
+            }
+            List<Callable<String>> tasks = new ArrayList<>();
+            tasks.add(() -> post("/admin/events/" + event.getId() + "/cancel", admin,
+                    "{\"reason\":\"Mất điện\"}").code());
+            codes.forEach(code -> tasks.add(() -> pay(code).code()));
+
+            List<String> results = concurrently(tasks);
+
+            assertThat(results.get(0)).as("vòng " + round).isEqualTo("MSG-41");
+            for (int i = 0; i < codes.size(); i++) {
+                boolean paid = "MSG-23".equals(results.get(i + 1));
+                assertThat(results.get(i + 1)).isIn("MSG-23", "NOT_PENDING_PAYMENT");
+                assertThat(statusOf(codes.get(i))).isEqualTo(paid ? "REFUND_PENDING" : "CANCELLED");
+            }
+        }
+    }
 }
