@@ -32,9 +32,9 @@ export function LoginPage() {
         </Button>
       </Form>
       <p style={{ marginBottom: 0 }}>
-        <Link to="/quen-mat-khau">Quên mật khẩu?</Link>
+        <Link to="/forgot-password">Quên mật khẩu?</Link>
         {' · '}
-        <Link to="/dang-ky">Tạo tài khoản</Link>
+        <Link to="/register">Tạo tài khoản</Link>
       </p>
     </div>
   )

@@ -91,3 +91,18 @@ Các lượt hỏng trước đó:
 | Hủy sự kiện khi đang quét vé, thu tiền | Lỗi thật của hệ thống, đã sửa: B-43 |
 
 Docker vẫn BLOCKED: máy kiểm thử chưa cài WSL.
+
+## Đổi đường dẫn và làm theo README, ngày 30/12/2026
+
+Chạy trên bản clone sạch, MySQL 8.4 trống ở cổng riêng, gõ đúng lệnh Windows trong README.
+
+| Nội dung | Kết quả |
+| --- | --- |
+| README phần 3, 4: tạo database, chạy backend bằng `mvnw`, chạy giao diện | Chạy được, có 6 sự kiện mẫu |
+| README phần 6: `demo-tunnel.ps1 -ResetData` trên bản clone chưa build | Tự build và chạy được |
+| Backend `mvnw verify` | 16 unit, 58 integration, đạt |
+| Frontend lint, unit, build | Đạt (35 unit, 1 cảnh báo lint có từ trước) |
+| Playwright với đường dẫn mới | 18/18 |
+| Tên miền khai báo bằng `VITE_ALLOWED_HOST` | Được nhận; tên miền lạ bị chặn 403 |
+
+Chưa kiểm: các bước cài phần mềm từ đầu, macOS/Linux, Docker, và tên miền riêng trên Cloudflare (chưa có tên miền).

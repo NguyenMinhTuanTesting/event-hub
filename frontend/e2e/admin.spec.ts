@@ -3,7 +3,7 @@ import { accounts, login, runId, session } from './helpers'
 
 test('danh mục không trùng tên; khóa tài khoản nội bộ có hiệu lực ngay', async ({ browser }) => {
   const admin = await session(browser, 'admin')
-  await admin.goto('/quan-tri/danh-muc')
+  await admin.goto('/admin/categories')
   const add = async (name: string) => {
     await admin.getByRole('button', { name: 'Thêm danh mục' }).click()
     await admin.getByLabel('Tên danh mục').fill(name)
@@ -20,7 +20,7 @@ test('danh mục không trùng tên; khóa tài khoản nội bộ có hiệu l�
   await admin.locator('.ant-popconfirm').getByRole('button', { name: 'Xóa' }).click()
   await expect(admin.getByRole('row', { name: new RegExp(cat) })).toHaveCount(0)
 
-  await admin.goto('/quan-tri/nguoi-dung')
+  await admin.goto('/admin/users')
   const email = `e2e-staff${runId}@example.test`
   await admin.getByRole('button', { name: 'Tạo tài khoản nội bộ' }).click()
   const dlg = admin.getByRole('dialog')
@@ -32,14 +32,14 @@ test('danh mục không trùng tên; khóa tài khoản nội bộ có hiệu l�
   await expect(dlg).toHaveCount(0)
   const staff = await (await browser.newContext()).newPage()
   await login(staff, { email, password: 'ThuNgan123' })
-  await expect(staff).toHaveURL(/thu-ngan/)
-  await admin.goto(`/quan-tri/nguoi-dung?q=${encodeURIComponent(email)}`)
+  await expect(staff).toHaveURL(/cashier/)
+  await admin.goto(`/admin/users?q=${encodeURIComponent(email)}`)
   await admin.getByRole('button', { name: 'Khóa', exact: true }).click()
   await admin.locator('.ant-popconfirm').getByRole('button', { name: 'Khóa', exact: true }).click()
   await expect(admin.getByRole('table').getByText('Đã khóa')).toBeVisible()
-  await staff.goto('/thu-ngan')
-  await expect(staff).toHaveURL(/dang-nhap/)
-  await admin.goto(`/quan-tri/nguoi-dung?q=${encodeURIComponent(accounts.admin.email)}`)
+  await staff.goto('/cashier')
+  await expect(staff).toHaveURL(/login/)
+  await admin.goto(`/admin/users?q=${encodeURIComponent(accounts.admin.email)}`)
   await expect(admin.getByRole('row', { name: /admin@eventhub/ })).toBeVisible()
   await expect(admin.getByRole('button', { name: 'Khóa', exact: true })).toHaveCount(0)
 })

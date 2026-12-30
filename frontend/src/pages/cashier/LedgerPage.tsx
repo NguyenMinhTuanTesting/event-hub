@@ -84,7 +84,7 @@ export function LedgerPage() {
                 title: 'Mã phiếu',
                 dataIndex: 'voucherCode',
                 render: (code: string) => (
-                  <Link className="mono" to={`/so-thu-chi/${code}`}>
+                  <Link className="mono" to={`/ledger/${code}`}>
                     {code}
                   </Link>
                 ),

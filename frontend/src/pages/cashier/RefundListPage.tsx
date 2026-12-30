@@ -79,7 +79,7 @@ export function RefundListPage() {
               {
                 title: '',
                 render: (_, row) => (
-                  <Link to={`/thu-ngan/hoan-tien/${row.code}`}>
+                  <Link to={`/cashier/refunds/${row.code}`}>
                     <Button size="small">Xử lý</Button>
                   </Link>
                 ),

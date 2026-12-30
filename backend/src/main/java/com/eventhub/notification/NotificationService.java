@@ -93,7 +93,7 @@ public class NotificationService {
                 .line("Lượt đăng ký " + reg.getCode() + " của sự kiện " + reg.getEvent().getTitle()
                         + " đã hết hạn giữ chỗ và bị hủy giữ chỗ.")
                 .line("Bạn có thể đăng ký lại nếu sự kiện còn chỗ.")
-                .link("Xem sự kiện", appProperties.getFrontendUrl() + "/su-kien/" + reg.getEvent().getId());
+                .link("Xem sự kiện", appProperties.getFrontendUrl() + "/events/" + reg.getEvent().getId());
         publish("EM-06", reg, "Hết hạn giữ chỗ: " + reg.getEvent().getTitle(), body, false);
     }
 
@@ -155,7 +155,7 @@ public class NotificationService {
     public void passwordReset(User user, String rawToken) {
         EmailBody body = greeting(user)
                 .line("Chúng tôi nhận được yêu cầu đặt lại mật khẩu. Link dùng được 1 lần, hết hạn sau 60 phút.")
-                .link("Đặt lại mật khẩu", appProperties.getFrontendUrl() + "/dat-lai-mat-khau/" + rawToken)
+                .link("Đặt lại mật khẩu", appProperties.getFrontendUrl() + "/reset-password/" + rawToken)
                 .line("Nếu bạn không yêu cầu, hãy bỏ qua email này.");
         publisher.publishEvent(new EmailMessage("EM-12", user.getEmail(), null, null, EmailMessage.ONCE,
                 "Đặt lại mật khẩu EventHub", body.text(), body.html(), null));
@@ -183,7 +183,7 @@ public class NotificationService {
 
     private void ticketRows(EmailBody body, Registration reg) {
         body.row("Mã vé", reg.getCode()).qr()
-                .link("Xem vé", appProperties.getFrontendUrl() + "/ve-cua-toi/" + reg.getCode());
+                .link("Xem vé", appProperties.getFrontendUrl() + "/my-tickets/" + reg.getCode());
     }
 
     private void paymentRows(EmailBody body, Registration reg) {

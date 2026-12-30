@@ -68,7 +68,7 @@ export function AdminDashboardPage() {
                 {
                   title: 'Sự kiện',
                   dataIndex: 'title',
-                  render: (title: string, row) => <Link to={`/quan-tri/su-kien/${row.id}/dang-ky`}>{title}</Link>,
+                  render: (title: string, row) => <Link to={`/admin/events/${row.id}/registrations`}>{title}</Link>,
                 },
                 { title: 'Bắt đầu', dataIndex: 'startAt', render: (v?: string | null) => formatDateTime(v) },
                 {

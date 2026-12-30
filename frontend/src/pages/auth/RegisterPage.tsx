@@ -57,7 +57,7 @@ export function RegisterPage() {
         </Button>
       </Form>
       <p style={{ marginBottom: 0 }}>
-        Đã có tài khoản? <Link to="/dang-nhap">Đăng nhập</Link>
+        Đã có tài khoản? <Link to="/login">Đăng nhập</Link>
       </p>
     </div>
   )

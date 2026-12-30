@@ -16,11 +16,11 @@ export const stateFile = (role: StaffRole) => `test-results/.auth/${role}.json`
 export const runId = Date.now().toString().slice(-8)
 
 export async function login(page: Page, account: { email: string; password: string }) {
-  await page.goto('/dang-nhap')
+  await page.goto('/login')
   await page.getByLabel('Email').fill(account.email)
   await page.getByLabel('Mật khẩu', { exact: true }).fill(account.password)
   await page.getByRole('button', { name: 'Đăng nhập', exact: true }).last().click()
-  await expect(page).not.toHaveURL(/dang-nhap/)
+  await expect(page).not.toHaveURL(/login/)
 }
 
 export async function session(browser: Browser, role: StaffRole): Promise<Page> {
@@ -36,7 +36,7 @@ export interface Attendee {
 export async function registerAttendee(browser: Browser, index: number): Promise<{ page: Page; user: Attendee }> {
   const page = await (await browser.newContext()).newPage()
   const user = { name: `Khách E2E ${runId}-${index}`, email: `e2e${runId}${index}@example.test`, password: 'MatKhau123' }
-  await page.goto('/dang-ky')
+  await page.goto('/register')
   await fillRegistration(page, user, index)
   await expect(page).toHaveURL(/\/$/)
   return { page, user }
@@ -69,7 +69,7 @@ export async function publishEvent(
   admin: Page,
   event: { title: string; price?: number; capacity?: number; startsInMinutes?: number },
 ): Promise<string> {
-  await admin.goto('/quan-tri/su-kien/new')
+  await admin.goto('/admin/events/new')
   await admin.getByLabel('Tiêu đề').fill(event.title)
   await admin.getByLabel('Danh mục').click()
   await admin.locator('.ant-select-item-option').first().click()
@@ -80,7 +80,7 @@ export async function publishEvent(
   if (event.price) await admin.getByLabel('Giá vé').fill(String(event.price))
   await admin.getByLabel('Sức chứa').fill(String(event.capacity ?? 20))
   await admin.getByRole('button', { name: 'Lưu nháp' }).click()
-  await expect(admin).toHaveURL(/su-kien\/\d+$/)
+  await expect(admin).toHaveURL(/events\/\d+$/)
   await admin.getByRole('button', { name: 'Lưu và đăng' }).click()
   await expect(admin.getByText('Đã đăng', { exact: true })).toBeVisible()
   return admin.url().split('/').pop()!
@@ -95,8 +95,8 @@ async function fillTime(page: Page, label: string, date: Date) {
 
 /** Đăng ký sự kiện từ trang chi tiết, trả về mã đăng ký. */
 export async function registerFor(page: Page, eventId: string, button = 'Đăng ký tham gia'): Promise<string> {
-  await page.goto(`/su-kien/${eventId}`)
+  await page.goto(`/events/${eventId}`)
   await page.getByRole('button', { name: button }).click()
-  await expect(page).toHaveURL(/ve-cua-toi\/.+/)
+  await expect(page).toHaveURL(/my-tickets\/.+/)
   return page.url().split('/').pop()!
 }

@@ -34,7 +34,7 @@ export function ForgotPasswordPage() {
         </Form>
       )}
       <p style={{ marginBottom: 0 }}>
-        <Link to="/dang-nhap">Quay lại đăng nhập</Link>
+        <Link to="/login">Quay lại đăng nhập</Link>
       </p>
     </div>
   )

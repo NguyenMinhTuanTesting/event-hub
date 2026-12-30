@@ -37,7 +37,7 @@ export function ConfirmRefundPage() {
                   key: 'receipt',
                   label: 'Phiếu thu gốc',
                   children: registration.receiptCode ? (
-                    <Link to={`/so-thu-chi/${registration.receiptCode}`} className="mono">
+                    <Link to={`/ledger/${registration.receiptCode}`} className="mono">
                       {registration.receiptCode}
                     </Link>
                   ) : (
@@ -61,7 +61,7 @@ export function ConfirmRefundPage() {
                 type="error"
                 showIcon
                 title="Lượt đăng ký này không ở trạng thái chờ hoàn tiền"
-                description={<Link to="/thu-ngan/hoan-tien">Về danh sách chờ hoàn tiền</Link>}
+                description={<Link to="/cashier/refunds">Về danh sách chờ hoàn tiền</Link>}
               />
             )}
           </div>
@@ -86,7 +86,7 @@ function RefundForm({ registration }: { registration: CashierRegistration }) {
       message.success(text ?? `Đã lập phiếu chi ${data.payout.code}`)
       queryClient.invalidateQueries({ queryKey: ['cashier-refunds'] })
       queryClient.removeQueries({ queryKey: ['cashier-registration', code] })
-      navigate(`/so-thu-chi/${data.payout.code}`, { replace: true })
+      navigate(`/ledger/${data.payout.code}`, { replace: true })
     },
     onError: (e) => {
       showFormError(form, e)

@@ -21,7 +21,7 @@ export function VoucherDetailPage() {
             <VoucherView
               voucher={voucher}
               actions={
-                <Link to="/so-thu-chi">
+                <Link to="/ledger">
                   <Button>Về sổ thu chi</Button>
                 </Link>
               }

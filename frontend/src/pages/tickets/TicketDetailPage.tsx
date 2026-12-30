@@ -35,7 +35,7 @@ function TicketView({ ticket }: { ticket: RegistrationDetail }) {
   return (
     <>
       <p style={{ marginTop: 0 }}>
-        <Link to="/ve-cua-toi">Vé của tôi</Link> <span className="muted">/ {ticket.code}</span>
+        <Link to="/my-tickets">Vé của tôi</Link> <span className="muted">/ {ticket.code}</span>
       </p>
       <PageHeader title={ticket.eventTitle} extra={<RegistrationStatusTag status={ticket.status} />} />
       <div className="panel" style={{ display: 'grid', gap: 24 }}>
@@ -265,7 +265,7 @@ function TicketActions({ ticket }: { ticket: RegistrationDetail }) {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12 }}>
       {ticket.canFeedback ? (
-        <Link to={`/ve-cua-toi/${ticket.code}/danh-gia`}>
+        <Link to={`/my-tickets/${ticket.code}/feedback`}>
           <Button type="primary">Đánh giá sự kiện</Button>
         </Link>
       ) : null}
@@ -287,7 +287,7 @@ function TicketActions({ ticket }: { ticket: RegistrationDetail }) {
         </>
       ) : null}
       {/* Sự kiện bị ẩn không còn trang công khai, dù vé vẫn dùng được. */}
-      {ticket.eventPageVisible ? <Link to={`/su-kien/${ticket.eventId}`}>Xem trang sự kiện</Link> : null}
+      {ticket.eventPageVisible ? <Link to={`/events/${ticket.eventId}`}>Xem trang sự kiện</Link> : null}
 
       <Modal title="Hủy đăng ký" open={cancelOpen} onCancel={() => setCancelOpen(false)} footer={null} destroyOnHidden>
         <Alert

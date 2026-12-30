@@ -6,7 +6,7 @@ import { PriceText } from './MoneyText'
 
 export function EventCard({ event }: { event: EventListItem }) {
   return (
-    <Link to={`/su-kien/${event.id}`} className="event-card">
+    <Link to={`/events/${event.id}`} className="event-card">
       <div className="cover">
         <EventCover event={event} />
         <div className="date-badge" aria-hidden>

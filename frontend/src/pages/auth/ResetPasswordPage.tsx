@@ -22,7 +22,7 @@ export function ResetPasswordPage() {
         title="Đã đặt lại mật khẩu"
         subTitle="Mời bạn đăng nhập bằng mật khẩu mới."
         extra={
-          <Link to="/dang-nhap">
+          <Link to="/login">
             <Button type="primary">Đăng nhập</Button>
           </Link>
         }
@@ -50,7 +50,7 @@ export function ResetPasswordPage() {
         </Button>
       </Form>
       <p style={{ marginBottom: 0 }}>
-        <Link to="/quen-mat-khau">Gửi lại link mới</Link>
+        <Link to="/forgot-password">Gửi lại link mới</Link>
       </p>
     </div>
   )

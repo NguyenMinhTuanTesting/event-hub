@@ -21,14 +21,14 @@ test('vé có phí: đăng ký, thu tiền, nhận QR, check-in một lần', as
   await expect(page.getByText(/Thanh toán trước/).first()).toBeVisible()
   await expect(page.locator('.ticket-qr')).toHaveCount(0)
 
-  await cashier.goto(`/thu-ngan?q=${encodeURIComponent(user.name)}`)
+  await cashier.goto(`/cashier?q=${encodeURIComponent(user.name)}`)
   await expect(cashier.getByRole('row', { name: new RegExp(code) })).toContainText('150.000đ')
   await cashier.getByRole('row', { name: new RegExp(code) }).getByRole('button', { name: 'Thu tiền' }).click()
   await cashier.getByRole('button', { name: 'Xác nhận đã thu' }).click()
   await expect(cashier.getByRole('heading', { name: /Phiếu thu PT-\d{8}-\d{4}/ })).toBeVisible()
   await expect(cashier.locator('.panel').first()).toContainText('150.000đ')
 
-  await cashier.goto(`/thu-ngan/thu/${code}`)
+  await cashier.goto(`/cashier/payments/${code}`)
   await expect(cashier.getByText('Lượt đăng ký này đã có phiếu thu')).toBeVisible()
 
   await page.reload()
@@ -60,7 +60,7 @@ test('hủy vé đã thu tiền: nhả chỗ cho danh sách chờ, hoàn tiền 
   await registerFor(second.page, eventId, 'Vào danh sách chờ')
   await expect(second.page.getByText('Bạn đang ở vị trí 1 trong danh sách chờ').last()).toBeVisible()
 
-  await cashier.goto(`/thu-ngan/thu/${code}`)
+  await cashier.goto(`/cashier/payments/${code}`)
   await cashier.getByRole('button', { name: 'Xác nhận đã thu' }).click()
   await expect(cashier.getByRole('heading', { name: /Phiếu thu/ })).toBeVisible()
 
@@ -73,7 +73,7 @@ test('hủy vé đã thu tiền: nhả chỗ cho danh sách chờ, hoàn tiền 
   await second.page.reload()
   await expect(second.page.getByText(/Thanh toán trước/).first()).toBeVisible()
 
-  await cashier.goto('/thu-ngan/hoan-tien')
+  await cashier.goto('/cashier/refunds')
   await cashier.getByPlaceholder('Mã đăng ký, tên, email, số điện thoại').fill(code)
   await cashier.getByPlaceholder('Mã đăng ký, tên, email, số điện thoại').press('Enter')
   await cashier.getByRole('row', { name: new RegExp(code) }).getByRole('button', { name: 'Xử lý' }).click()
@@ -89,7 +89,7 @@ test('hủy vé đã thu tiền: nhả chỗ cho danh sách chờ, hoàn tiền 
   await cashier.getByRole('button', { name: 'Xác nhận đã trả' }).click()
   await expect(cashier.getByRole('heading', { name: /Phiếu chi PC-\d{8}-\d{4}/ })).toBeVisible()
 
-  await cashier.goto(`/so-thu-chi?eventId=${eventId}`)
+  await cashier.goto(`/ledger?eventId=${eventId}`)
   const totals = cashier.getByRole('region', { name: 'Tổng theo bộ lọc' })
   await expect(totals).toContainText('100.000đ')
   await expect(totals).toContainText('70.000đ')
@@ -106,11 +106,11 @@ test('Admin hủy sự kiện: hoàn đủ, tiền phạt bị khóa', async ({ 
   const pending = await registerAttendee(browser, 5)
   const code = await registerFor(paid.page, eventId)
   await registerFor(pending.page, eventId)
-  await cashier.goto(`/thu-ngan/thu/${code}`)
+  await cashier.goto(`/cashier/payments/${code}`)
   await cashier.getByRole('button', { name: 'Xác nhận đã thu' }).click()
   await expect(cashier.getByRole('heading', { name: /Phiếu thu/ })).toBeVisible()
 
-  await admin.goto(`/quan-tri/su-kien/${eventId}`)
+  await admin.goto(`/admin/events/${eventId}`)
   await expect(admin.getByLabel('Giá vé')).toBeDisabled()
   await admin.getByRole('button', { name: 'Hủy sự kiện' }).click()
   const dialog = admin.getByRole('dialog')
@@ -120,14 +120,14 @@ test('Admin hủy sự kiện: hoàn đủ, tiền phạt bị khóa', async ({ 
   await dialog.getByRole('button', { name: 'Xác nhận hủy sự kiện' }).click()
   await expect(admin.getByText(/1 vé chuyển sang chờ hoàn tiền/)).toBeVisible()
 
-  await cashier.goto(`/thu-ngan/hoan-tien/${code}`)
+  await cashier.goto(`/cashier/refunds/${code}`)
   await expect(cashier.getByLabel('Tiền phạt')).toBeDisabled()
   await expect(cashier.locator('.refund-total')).toContainText('80.000đ')
 
   await pending.page.reload()
   await expect(pending.page.getByText(/Ban tổ chức đã hủy sự kiện/)).toBeVisible()
 
-  await admin.goto(`/quan-tri/su-kien/${eventId}/dang-ky`)
+  await admin.goto(`/admin/events/${eventId}/registrations`)
   await admin.getByRole('button', { name: /Chờ hoàn tiền/ }).click()
   await expect(admin.getByRole('row', { name: new RegExp(code) })).toBeVisible()
   await expect(admin.getByText(pending.user.email)).toHaveCount(0)
