@@ -357,7 +357,31 @@ Backend đọc biến môi trường. Chạy trên máy thì đặt trong cùng 
 | `SMTP_AUTH`, `SMTP_STARTTLS` | `true` với máy chủ cần đăng nhập và TLS |
 | `APP_MAIL_FROM` | Địa chỉ người gửi mà máy chủ SMTP cho phép |
 
-Không đưa mật khẩu hay file `.env` lên Git.
+#### Ví dụ với Gmail
+
+1. Bật xác minh 2 bước cho tài khoản Google, rồi tạo **mật khẩu ứng dụng** tại https://myaccount.google.com/apppasswords. Không dùng mật khẩu đăng nhập Gmail.
+2. Đặt cấu hình, bỏ khoảng trắng trong mật khẩu ứng dụng.
+
+   **Windows (PowerShell):** chạy trong cùng cửa sổ, trước khi chạy backend ([phần 4](#4-chạy-trên-máy)) hoặc script ([phần 6](#6-đưa-lên-web-bằng-cloudflare)):
+
+   ```powershell
+   $env:SPRING_PROFILES_ACTIVE = 'mail'
+   $env:SMTP_HOST = 'smtp.gmail.com'
+   $env:SMTP_PORT = '587'
+   $env:SMTP_AUTH = 'true'
+   $env:SMTP_STARTTLS = 'true'
+   $env:SMTP_USERNAME = 'dia-chi-cua-ban@gmail.com'
+   $env:APP_MAIL_FROM = 'dia-chi-cua-ban@gmail.com'
+   $env:SMTP_PASSWORD = 'mat-khau-ung-dung'
+   ```
+
+   **macOS, Linux:** đặt các biến như trên bằng `export TEN=gia-tri`. **Docker:** ghi vào `.env`, riêng `SPRING_PROFILES_ACTIVE=docker,mail`.
+
+3. Đăng ký một tài khoản trên hệ thống bằng email thật của bạn, rồi đăng ký một sự kiện. Tài khoản mẫu `@eventhub.local` không nhận được thư.
+
+**Đúng khi:** email đó nhận được thư về vé vừa đăng ký. Không thấy thì xem mục thư rác, rồi xem lỗi trong log backend.
+
+Không đưa mật khẩu hay file `.env` lên Git, không gửi mật khẩu qua chat. Lỡ lộ thì xóa mật khẩu ứng dụng đó và tạo cái mới.
 
 ## 10. Cập nhật phiên bản mới
 
@@ -387,6 +411,7 @@ Không đưa mật khẩu hay file `.env` lên Git.
 | Link `trycloudflare.com` báo không tìm thấy máy chủ | Chờ vài phút cho DNS cập nhật. Vẫn không được thì Ctrl+C và chạy lại để lấy địa chỉ khác |
 | Tên miền riêng báo lỗi chứng chỉ | Tên có hai cấp trở lên, xem lưu ý ở [phần 7](#7-tên-miền-riêng) |
 | Tên miền riêng báo `Blocked request` | Chạy script thiếu `-Hostname`, hoặc chưa đặt `VITE_ALLOWED_HOST` |
+| Log báo `Authentication failed` khi gửi email | Sai mật khẩu ứng dụng, hoặc đang dùng mật khẩu đăng nhập Gmail. Tạo mật khẩu ứng dụng mới rồi khởi động lại backend |
 | Không mở được camera khi check-in | Mở bằng HTTPS hoặc `localhost`, cho phép camera, đóng ứng dụng khác đang dùng camera. Luôn có thể gõ mã vé |
 
 ## 12. Dành cho lập trình viên
