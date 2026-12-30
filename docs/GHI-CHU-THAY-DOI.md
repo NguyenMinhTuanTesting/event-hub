@@ -14,7 +14,7 @@ Mục tiêu: đối chiếu code với BRD/SRS, sửa chỗ sai hoặc thiếu, 
    Sau đó, sự kiện đang ẩn đã quá giờ sẽ tự kết thúc, vé chưa check-in thành Vắng mặt và khách có thể bị trừ điểm uy tín. Script thứ hai có sẵn câu `SELECT` để xem trước.
 3. **API có thay đổi không tương thích:** mã thông báo theo SRS §13, định dạng lỗi nhập liệu, `PUT /me/password` trả token mới. Xem bảng trong [HANDOVER_REPORT](../audit/HANDOVER_REPORT.md#thay-đổi-api).
 4. **Đường dẫn trang đổi sang tiếng Anh** (`/thu-ngan` thành `/cashier`, `/quan-tri` thành `/admin`…), khác SRS mục 10. Đường dẫn cũ, kể cả link trong email đã gửi, sẽ báo không tìm thấy trang. Danh sách mới ở [README](../README.md#đường-dẫn-các-trang).
-5. **Nhánh `deploy` xung đột ở 4 file:** `.env.example`, `README.md`, `LocalStorageService.java`, `AdminEventFormPage.tsx`. PR này chưa gộp phần Backblaze B2 của nhánh đó.
+5. **Nhánh `deploy` xung đột ở 5 file:** `.env.example`, `README.md`, `docs/USERFLOW.md`, `LocalStorageService.java`, `AdminEventFormPage.tsx`. PR này chưa gộp phần Backblaze B2 của nhánh đó.
 
 ## Đã sửa gì
 

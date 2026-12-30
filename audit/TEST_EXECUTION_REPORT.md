@@ -44,7 +44,7 @@ Bản gốc: 6 unit test backend, không có integration, frontend không có te
 
 ## Nghiệm thu ngày 29/12/2026
 
-Do AI tự thực hiện trên hệ thống chạy thật (trình duyệt Edge, MySQL thật), không thay cho nghiệm thu của người dùng. Phần chờ thời gian được rút ngắn bằng cách lùi giờ sự kiện trong database thử nghiệm.
+Chạy tự động bằng script trên hệ thống chạy thật (trình duyệt Edge, MySQL thật), không thay cho nghiệm thu của người dùng. Phần chờ thời gian được rút ngắn bằng cách lùi giờ sự kiện trong database thử nghiệm.
 
 | Kịch bản | Kết quả |
 | --- | --- |
@@ -71,7 +71,7 @@ Nếu giao dịch lập phiếu đầu tiên của ngày bị hủy giữa chừ
 
 ## Kiểm thử lại từ bản clone sạch, ngày 30/12/2026
 
-Làm theo README từ bước tải code trên Windows. Do AI thực hiện, không thay cho nghiệm thu của người dùng.
+Làm theo README từ bước tải code trên Windows. Chạy tự động bằng script, không thay cho nghiệm thu của người dùng.
 
 | Hạng mục | Kết quả |
 | --- | --- |
